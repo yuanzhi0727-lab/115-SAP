@@ -28,7 +28,7 @@
     }
     h1 { margin: 0; font-size: 1.38rem; color: #0f172a; white-space: nowrap; }
     .controls { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
       header { flex-wrap: wrap; }
       .controls { flex-wrap: wrap; }
       #fileInfo { white-space: normal; }
@@ -39,17 +39,15 @@
     }
     input[type="number"] { width: 95px; }
     .btn-upload {
-      background: var(--primary); color: #fff; padding: 9px 15px; border-radius: 6px;
-      cursor: pointer; font-weight: 600; font-size: 0.88rem; border: none; display: inline-block;
-      transition: background 0.15s;
+      background: var(--primary); color: #fff; padding: 9px 14px; border-radius: 6px;
+      cursor: pointer; font-weight: 600; font-size: 0.86rem; border: none; display: inline-flex;
+      align-items: center; gap: 4px; transition: background 0.15s; white-space: nowrap;
     }
     .btn-upload:hover { background: #1d4ed8; }
-    .btn-upload.secondary {
-      background: #0f766e;
-    }
-    .btn-upload.secondary:hover {
-      background: #115e59;
-    }
+    .btn-upload.sync-btn { background: #0284c7; }
+    .btn-upload.sync-btn:hover { background: #0369a1; }
+    .btn-upload.secondary { background: #475569; }
+    .btn-upload.secondary:hover { background: #334155; }
     .btn-toggle-all {
       background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 6px;
       cursor: pointer; font-weight: 600; font-size: 0.85rem; border: 1px solid #cbd5e1;
@@ -60,6 +58,7 @@
     .alert-box {
       background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
       padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: none;
+      line-height: 1.5; font-size: 0.9rem;
     }
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -76,37 +75,20 @@
     .kpi-value { font-size: 1.6rem; font-weight: 700; }
     .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
-    /* 分頁切換列 */
     .tab-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid #cbd5e1;
-      padding-bottom: 0;
+      display: flex; gap: 10px; margin-bottom: 16px;
+      border-bottom: 2px solid #cbd5e1; padding-bottom: 0;
     }
     .tab-btn {
-      padding: 11px 22px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-      background: #e2e8f0;
-      color: #475569;
-      cursor: pointer;
-      transition: all 0.15s;
-      margin-bottom: -2px;
+      padding: 11px 22px; font-size: 0.98rem; font-weight: 700;
+      border: 1px solid transparent; border-bottom: none;
+      border-radius: 10px 10px 0 0; background: #e2e8f0; color: #475569;
+      cursor: pointer; transition: all 0.15s; margin-bottom: -2px;
     }
-    .tab-btn:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
+    .tab-btn:hover { background: #f1f5f9; color: #0f172a; }
     .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: #cbd5e1;
-      border-bottom: 2px solid #ffffff;
-      box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.04);
+      background: #ffffff; color: var(--primary); border-color: #cbd5e1;
+      border-bottom: 2px solid #ffffff; box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .filter-bar {
@@ -118,77 +100,41 @@
     .filter-left { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .filter-right { display: flex; gap: 8px; align-items: center; }
     .filter-highlight {
-      color: var(--red);
-      font-weight: 600;
-      background: var(--red-bg);
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--red-border);
+      color: var(--red); font-weight: 600; background: var(--red-bg);
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--red-border);
     }
 
-    /* 分組獨立區塊 */
     .project-card {
-      background: var(--card);
-      border-radius: 12px;
-      margin-bottom: 26px;
-      border: 1px solid #cbd5e1;
-      border-left: 7px solid #2563eb;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
-      overflow: hidden;
+      background: var(--card); border-radius: 12px; margin-bottom: 26px;
+      border: 1px solid #cbd5e1; border-left: 7px solid #2563eb;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07); overflow: hidden;
     }
     .project-card.plan-B { border-left-color: #0d9488; }
     .project-card.plan-C { border-left-color: #7c3aed; }
     .project-card.plan-ITEM { border-left-color: #d97706; }
 
-    /* 統一上下兩排標題列排版 */
     .project-header {
-      padding: 16px 20px;
-      background: #1e293b;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s;
+      padding: 16px 20px; background: #1e293b; color: #ffffff;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 12px; cursor: pointer; user-select: none; transition: background 0.15s;
     }
     .project-header:hover { background: #0f172a; }
-    .project-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
+    .project-title-wrap { display: flex; align-items: center; gap: 10px; width: 100%; }
     .toggle-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 0.78rem;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14); color: #ffffff;
+      font-size: 0.78rem; transition: transform 0.2s ease; flex-shrink: 0;
     }
     .project-card.collapsed .toggle-arrow { transform: rotate(-90deg); }
     .project-title { font-size: 1.12rem; font-weight: 700; color: #ffffff; letter-spacing: 0.02em; }
     .project-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.85rem;
-      width: 100%;
-      padding-left: 34px;
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;
+      width: 100%; padding-left: 34px;
     }
     .stat-pill {
-      background: rgba(255, 255, 255, 0.95);
-      color: #1e293b;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 500;
+      background: rgba(255, 255, 255, 0.95); color: #1e293b;
+      padding: 4px 10px; border-radius: 6px; font-weight: 500;
     }
     .stat-pill strong { color: var(--primary); }
     .stat-pill.used strong { color: var(--orange); }
@@ -206,217 +152,65 @@
     .project-body { display: block; }
     .project-card.collapsed .project-body { display: none; }
 
-    /* 活動彙整區塊樣式 */
-    .activity-section {
-      padding: 14px 20px;
-      background: #f0f7ff;
-      border-bottom: 1px solid #dbeafe;
-    }
+    .activity-section { padding: 14px 20px; background: #f0f7ff; border-bottom: 1px solid #dbeafe; }
     .activity-section-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #1e40af;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.88rem; font-weight: 700; color: #1e40af;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
     }
-    .activity-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
-      gap: 10px;
-    }
+    .activity-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 10px; }
     .activity-item {
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid #2563eb;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
+      background: #ffffff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb;
+      border-radius: 8px; padding: 10px 12px; font-size: 0.86rem;
     }
-    .activity-item.is-sign {
-      border-color: #ddd6fe;
-      border-left-color: #7c3aed;
-    }
+    .activity-item.is-sign { border-color: #ddd6fe; border-left-color: #7c3aed; }
     .activity-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; margin-bottom: 6px;
     }
     .activity-date {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 4px;
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      font-weight: 700; font-size: 0.78rem; padding: 1px 6px; border-radius: 4px; margin-right: 4px;
     }
-    .activity-date.sign-badge {
-      background: #ede9fe;
-      color: #6d28d9;
-      border: 1px solid #c4b5fd;
-    }
-    .activity-name {
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.35;
-    }
-    .activity-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .activity-cost {
-      font-size: 0.8rem;
-      color: #475569;
-      white-space: nowrap;
-      text-align: right;
-    }
-    /* 簽呈與成果報告按鈕樣式 */
-    .doc-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      justify-content: flex-end;
-    }
+    .activity-date.sign-badge { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+    .activity-name { font-weight: 700; color: #0f172a; line-height: 1.35; }
+    .activity-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .activity-cost { font-size: 0.8rem; color: #475569; white-space: nowrap; text-align: right; }
+
+    .doc-links { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
     .doc-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.15s;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px;
+      border-radius: 5px; font-size: 0.75rem; font-weight: 600;
+      text-decoration: none; transition: all 0.15s; white-space: nowrap;
     }
-    .doc-btn.sign-link {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #93c5fd;
-    }
-    .doc-btn.sign-link:hover {
-      background: #dbeafe;
-      border-color: #60a5fa;
-    }
-    .doc-btn.report-link {
-      background: #f0fdf4;
-      color: #15803d;
-      border: 1px solid #86efac;
-    }
-    .doc-btn.report-link:hover {
-      background: #dcfce7;
-      border-color: #4ade80;
-    }
-    .doc-btn.report-missing {
-      background: #f1f5f9;
-      color: #64748b;
-      border: 1px dashed #cbd5e1;
-      cursor: default;
-    }
+    .doc-btn.sign-link { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .doc-btn.sign-link:hover { background: #dbeafe; border-color: #60a5fa; }
+    .doc-btn.word-link { background: #eef2ff; color: #4338ca; border: 1px solid #a5b4fc; }
+    .doc-btn.word-link:hover { background: #e0e7ff; border-color: #818cf8; }
+    .doc-btn.report-link { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+    .doc-btn.report-link:hover { background: #dcfce7; border-color: #4ade80; }
+    .doc-btn.report-missing { background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1; cursor: default; }
 
-    .table-doc-links {
-      margin-top: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .table-doc-link {
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-    .table-doc-link.sign {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
-    .table-doc-link.sign:hover { background: #dbeafe; }
-    .table-doc-link.report {
-      background: #f0fdf4;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-    }
-    .table-doc-link.report:hover { background: #dcfce7; }
-    .table-doc-link.missing {
-      background: #f8fafc;
-      color: #94a3b8;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .expense-tags {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-top: 6px;
-    }
+    .expense-tags { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
     .expense-tag {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #334155;
-      font-size: 0.79rem;
-      padding: 5px 9px;
-      border-radius: 5px;
-      line-height: 1.45;
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;
+      font-size: 0.79rem; padding: 5px 9px; border-radius: 5px; line-height: 1.45;
     }
-    /* 已完成小項目柔和淡綠視覺區隔 */
     .expense-tag.is-done {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      border-left: 3.5px solid #16a34a;
-      color: #14532d;
+      background: #f0fdf4; border-color: #bbf7d0;
+      border-left: 3.5px solid #16a34a; color: #14532d;
     }
     .expense-status-pill {
-      display: inline-block;
-      padding: 0 6px;
-      border-radius: 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      vertical-align: baseline;
+      display: inline-block; padding: 0 6px; border-radius: 4px;
+      font-size: 0.74rem; font-weight: 700; vertical-align: baseline;
     }
-    .expense-status-pill.done {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-    }
-    .expense-status-pill.verify {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .expense-status-pill.doing {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-    .expense-status-pill.sign {
-      background: #f3e8ff;
-      color: #6b21a8;
-    }
-    .expense-tag span.amt {
-      color: #d97706;
-      font-weight: 600;
-    }
-    .expense-tag.is-done span.amt {
-      color: #15803d;
-      font-weight: 700;
-    }
-    .expense-subnote {
-      color: #64748b;
-      font-size: 0.75rem;
-      display: block;
-      margin-top: 2px;
-    }
-    .expense-tag.is-done .expense-subnote {
-      color: #166534;
-    }
+    .expense-status-pill.done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .expense-status-pill.verify { background: #fef3c7; color: #92400e; }
+    .expense-status-pill.doing { background: #e0f2fe; color: #0369a1; }
+    .expense-status-pill.sign { background: #f3e8ff; color: #6b21a8; }
+    .expense-tag span.amt { color: #d97706; font-weight: 600; }
+    .expense-tag.is-done span.amt { color: #15803d; font-weight: 700; }
+    .expense-subnote { color: #64748b; font-size: 0.75rem; display: block; margin-top: 2px; }
+    .expense-tag.is-done .expense-subnote { color: #166534; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
@@ -444,7 +238,7 @@
   <header>
     <div class="header-left">
       <h1>115高優計畫執行管控儀表板</h1>
-      <div id="fileInfo" title="尚未載入總表資料">尚未載入總表資料（已內建 30 筆核章簽呈與成果報告連結）</div>
+      <div id="fileInfo" title="準備連線雲端試算表...">⏳ 正在連線 Google 試算表同步資料...</div>
     </div>
     <div class="controls">
       <div class="control-group">
@@ -459,10 +253,9 @@
         <label for="nhiInput">二代健保費(千元)：</label>
         <input type="number" id="nhiInput" step="0.001" value="4.686" />
       </div>
-      <label class="btn-upload" for="csvFile">📂 選擇總表 CSV</label>
-      <input type="file" id="csvFile" accept=".csv,text/csv" />
-      <label class="btn-upload secondary" for="linkCsvFile" title="選填：日後在 Notion 更新簽呈或成果連結後，可匯入新檔覆蓋">📎 更新活動紀錄 CSV</label>
-      <input type="file" id="linkCsvFile" accept=".csv,text/csv" />
+      <button type="button" class="btn-upload sync-btn" id="syncCloudBtn" title="重新從 Google 試算表抓取最新資料">🔄 重新同步雲端</button>
+      <label class="btn-upload secondary" for="csvFilesInput" title="離線備援：可同時選取總表 CSV 與活動紀錄 CSV">📂 本機匯入 CSV</label>
+      <input type="file" id="csvFilesInput" accept=".csv,text/csv" multiple />
     </div>
   </header>
 
@@ -492,7 +285,6 @@
       </div>
     </div>
 
-    <!-- 分頁導覽列 -->
     <div class="tab-bar">
       <button type="button" class="tab-btn active" data-tab="subproject">📋 子計畫分頁</button>
       <button type="button" class="tab-btn" data-tab="item">💰 經費項目分頁</button>
@@ -527,265 +319,42 @@
   </div>
 
   <div id="emptyState" class="empty-state">
-    <h2>請點擊右上角「📂 選擇總表 CSV」</h2>
-    <p>請先將 Notion 匯出的壓縮檔解壓縮，再選取 <code>115高優計畫總表 ..._all.csv</code>。</p>
+    <h2 id="emptyTitle">⏳ 正在從 Google 雲端試算表同步資料...</h2>
+    <p id="emptyDesc">請稍候片刻；若網路連線受限，亦可點擊右上角「📂 本機匯入 CSV」同時選取總表與活動紀錄 CSV 檔。</p>
   </div>
 </div>
 
 <script>
-  // 內建第1期、第2期二代健保費設定
-  const NHI_FEES = {
-    '1': 4.686,
-    '2': 4.482,
-    'ALL': 9.168
+  window.onerror = function(message, source, lineno) {
+    var box = document.getElementById('alertBox');
+    if (box) {
+      box.style.display = 'block';
+      box.innerHTML = '⚠️ 程式執行發生錯誤（第 ' + lineno + ' 行）：' + message;
+    }
   };
 
-  // 內建活動核章簽呈與成果報告連結資料
-  let activityLinkRecords = [
-  {
-    "subproject": "A-1-06 中醫學概論",
-    "activity": "20261215天一中藥生活文化園區參訪",
-    "signUrl": "https://drive.google.com/file/d/1WA8uXLlsNVZWzdb-_nGziamj0yMIh5LJ/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "中醫學概論"
-  },
-  {
-    "subproject": "A-1-07 醫學概論",
-    "activity": "20261107成大大體參訪",
-    "signUrl": "https://drive.google.com/file/d/1JHJ-unEMWHi3KEB86WOjHIZ4SdAJv7rq/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "醫學概論"
-  },
-  {
-    "subproject": "A-2 學習歷程檔案、自主學習、課程諮詢、數位學習",
-    "activity": "20260828學習歷程檔案引導分享_林煜翔老師",
-    "signUrl": "https://drive.google.com/file/d/1V04Yh_nazArp_aljOIzgr00vAerHgzAP/view?usp=drive_link",
-    "reportUrl": "https://docs.google.com/document/d/1QapR8ubyBQntGKuvjEheJ3deLYkLPAdT/edit?usp=drive_link&ouid=111024674671215434196&rtpof=true&sd=true",
-    "dept": "學習歷程檔案、自主學習、課程諮詢、數位學習"
-  },
-  {
-    "subproject": "A-1-06 中醫學概論",
-    "activity": "課程實作材料費",
-    "signUrl": "https://drive.google.com/file/d/1osmsKXsidjIbnMICQC3SDkk7DAVws_X9/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "中醫學概論"
-  },
-  {
-    "subproject": "C-1 六大主題融入(南科學/專題研究/英文萬花筒)",
-    "activity": "20260922講座-「認識設計思考核心心態(查恆)」(外聘鐘點費、交通費)",
-    "signUrl": "https://drive.google.com/file/d/1iBI3am-_Ync6CH2G8wuPkRv2hFbkNh_0/view?usp=drive_link",
-    "reportUrl": "https://docs.google.com/document/d/1RxfA_aX721efpNquhpilYwnDSJ9tHlSW/edit?usp=drive_link&ouid=111024674671215434196&rtpof=true&sd=true",
-    "dept": "六大主題融入(南科學/專題研究/英文萬花筒)"
-  },
-  {
-    "subproject": "C-3 校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)",
-    "activity": "20261006_數理實驗班台積電再生水廠參訪(租車費、保險費)",
-    "signUrl": "https://drive.google.com/file/d/1e7LpHnDm0EVth2ccvoz3tfRcUxLO_Ww_/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)"
-  },
-  {
-    "subproject": "A-1-01 南科學",
-    "activity": "20261013_南科學校外參訪4趟(租車費、保險費)",
-    "signUrl": "https://drive.google.com/file/d/1ube-khCXFCHcj6z8GnbKmgSctwk2UenG/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "南科學"
-  },
-  {
-    "subproject": "A-1-04 資訊研究方法、資訊專題研究",
-    "activity": "20261015_Chat Everywhere 多元AI學習帳號",
-    "signUrl": "https://drive.google.com/file/d/1vpiDS2OUj0m3P-ACexsNF5EsewxWt4qv/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "資訊研究方法、資訊專題研究"
-  },
-  {
-    "subproject": "A-1-08 看電影樂文學趣旅行",
-    "activity": "20261112_國文科教師增能研習（11/12于珮婷、11/19杜瓊宜）",
-    "signUrl": "https://drive.google.com/file/d/1A-LD0PEmTK-7VB4PM8bWIkuy5KWx41i-/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "看電影樂文學趣旅行"
-  },
-  {
-    "subproject": "A-3 獎輔助學金",
-    "activity": "20260831_高中部入學績優獎學金",
-    "signUrl": "https://drive.google.com/file/d/1V-FhdugZ1zVLTxnNiPtIS_pqdY7aOOBw/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "獎輔助學金"
-  },
-  {
-    "subproject": "B-1 AI與數位科技融入教與學發展計畫",
-    "activity": "20261130_數位推動會議及教師研習、ChatGPT採購7組",
-    "signUrl": "https://drive.google.com/file/d/1mcyjd2ZFQGjxsPAjxnx15g3sfjISc5in/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "AI與數位科技融入教與學發展計畫"
-  },
-  {
-    "subproject": "A-1-08 看電影樂文學趣旅行",
-    "activity": "20261222_國文科學生講座(鄧淑月)。(講師費、交通費、印刷費、雜支)",
-    "signUrl": "https://drive.google.com/file/d/115Vo5rkw3vo3A9sw4FPektpcFO5y9Xwu/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "看電影樂文學趣旅行"
-  },
-  {
-    "subproject": "C-3 校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)",
-    "activity": "20261105_數理實驗班成大理院日參訪",
-    "signUrl": "https://drive.google.com/file/d/1tigQViEXzbWpNZrBcWGjdn1AZCyx52zV/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)"
-  },
-  {
-    "subproject": "A-1-04 資訊研究方法、資訊專題研究",
-    "activity": "20261127_資訊專題學者專家到校講座(程毓明)",
-    "signUrl": "https://drive.google.com/file/d/1CPfGffKfWmL18g-_8ezIerYFIyi7441E/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "資訊研究方法、資訊專題研究"
-  },
-  {
-    "subproject": "A-1-03 數學研究方法、數學專題研究",
-    "activity": "20261118_數學科研習與講座(共四場)",
-    "signUrl": "https://drive.google.com/file/d/1iGh0bgNwPfCLxX2HExSKZm8V7RtDk7zX/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "數學研究方法、數學專題研究"
-  },
-  {
-    "subproject": "C-2 NPDL深度學習教學新創計畫策略聯盟",
-    "activity": "20261020_NPDL深度學習(外聘講座-歐陽佩婷、交通費、物品費、印刷費、膳宿費)",
-    "signUrl": "https://drive.google.com/file/d/1AJMiemrDkg0yVI3ykA3MFaLG0jSiUfon/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "NPDL深度學習教學新創計畫策略聯盟"
-  },
-  {
-    "subproject": "B-2 社會情緒學習課程與社群發展計畫",
-    "activity": "20261126_B-2_SEL推動小組會議及講座（外聘鐘點費、交通費、資料蒐集費、物品費、餐盒費）",
-    "signUrl": "https://drive.google.com/file/d/1ScQkTGPcyXMEAFg-N8hcbc4LUAwlWoqB/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "社會情緒學習課程與社群發展計畫"
-  },
-  {
-    "subproject": "A-1-05 人文社會科學研究方法、人文社會科學專題研究",
-    "activity": "20261203_七股護沙淨灘暨社會公共議題探究實作課程（講師費、保險費、租車、國內旅費、膳費、材料費）",
-    "signUrl": "https://drive.google.com/file/d/1X-N_YSoaG7HU0h__kKkJERsZaNTTtjRb/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "人文社會科學研究方法、人文社會科學專題研究"
-  },
-  {
-    "subproject": "A-1-10 歷史探究與實作、公共議題探究與實作",
-    "activity": "20261202_公共議題探究與實作課程校外教學",
-    "signUrl": "https://drive.google.com/file/d/1-FqSLvZgtQo6tVdrdB9eq29SP2Sm9FA0/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "歷史探究與實作、公共議題探究與實作"
-  },
-  {
-    "subproject": "C-3 校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)",
-    "activity": "20260715(簽)_0812-0814FRC參加2026雙北AiFRC全國季後賽（租車費、保險費）",
-    "signUrl": "https://drive.google.com/file/d/14lPv2hVQPumTEPGBxiEg3oH_oI4MiGUF/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)"
-  },
-  {
-    "subproject": "B-3 適性學習社區發展計畫",
-    "activity": "20261115_FRC參加「2026臺灣科學節」新竹科學嘉年華",
-    "signUrl": "https://drive.google.com/file/d/1OOhJf6RHTZKbZ4L6eiMGo841AHGs28WK/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "適性學習社區發展計畫"
-  },
-  {
-    "subproject": "A-1-11 自然探究與實作",
-    "activity": "【資本門】直立式滅菌斧",
-    "signUrl": "https://drive.google.com/file/d/12kZle08NoF6NXpIuxEdbl0ALNetRFIm2/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "自然探究與實作"
-  },
-  {
-    "subproject": "A-1-11 自然探究與實作",
-    "activity": "【資本門】超音波洗衣機",
-    "signUrl": "https://drive.google.com/file/d/1GTgjVIbx0DkBE5cVIUND2zvUW0-sbH2L/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "自然探究與實作"
-  },
-  {
-    "subproject": "C-3 校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)",
-    "activity": "20261109(簽)_排球運動傷害預防與運動防護實務工作坊（授課費、膳宿費、物品費、雜支）",
-    "signUrl": "",
-    "reportUrl": "",
-    "dept": "校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)"
-  },
-  {
-    "subproject": "A-1-11 自然探究與實作",
-    "activity": "20260610(簽)_8/3-8/7暑期物理培訓營_雜支",
-    "signUrl": "",
-    "reportUrl": "",
-    "dept": "自然探究與實作"
-  },
-  {
-    "subproject": "C-3 校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)",
-    "activity": "20261019(簽)_12/17-12/18上野高校國際交流",
-    "signUrl": "https://drive.google.com/file/d/1LwqdXB16Ds4nmHnJmOZPOMqsw33SUO90/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "校務精進與學校特色發展(數理實驗班/國際交流/FRC/體育團隊)"
-  },
-  {
-    "subproject": "A-1-07 醫學概論",
-    "activity": "20261117_醫學概論材料費及雜支",
-    "signUrl": "https://drive.google.com/file/d/1HBv6g8qrBw0rfHVgFxiHFj-4v1zAJlh5/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "醫學概論"
-  },
-  {
-    "subproject": "A-1-11 自然探究與實作",
-    "activity": "20261126_自然領域內聘教師增能研習",
-    "signUrl": "https://drive.google.com/file/d/13iR6nWouKi_2To9MdWULwe0cB-nvHIbT/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "自然探究與實作"
-  },
-  {
-    "subproject": "A-2 學習歷程檔案、自主學習、課程諮詢、數位學習",
-    "activity": "20261117_教務推動工作",
-    "signUrl": "https://drive.google.com/file/d/1yrcDgaKGnCoR5yyO9y5EarR07hHOYs3s/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "學習歷程檔案、自主學習、課程諮詢、數位學習"
-  },
-  {
-    "subproject": "A-1-10 歷史探究與實作、公共議題探究與實作",
-    "activity": "20261115(簽)_教師增能研習",
-    "signUrl": "https://drive.google.com/file/d/1VlvuISkY5MW9H7t5cHg_9xU_wgd5N_XS/view?usp=drive_link",
-    "reportUrl": "",
-    "dept": "歷史探究與實作、公共議題探究與實作"
-  }
-];
+  const CLOUD_CSV_URLS = {
+    mainTable: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrwrfyhOfnbiWjqhXcmacVzEQ34MhJH_cHUwszNJ4mEFL_HpMdaMs1UT_xhY6jVvd20IO2ECmaKhTD/pub?gid=0&single=true&output=csv",
+    activityLinks: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrwrfyhOfnbiWjqhXcmacVzEQ34MhJH_cHUwszNJ4mEFL_HpMdaMs1UT_xhY6jVvd20IO2ECmaKhTD/pub?gid=1679803933&single=true&output=csv"
+  };
+
+  const NHI_FEES = { '1': 4.686, '2': 4.482, 'ALL': 9.168 };
 
   let rawRows = [];
-  let activeTab = 'subproject'; // 'subproject' | 'item'
-  const collapsedState = {
-    subproject: {},
-    item: {}
-  };
+  let activityLinkRecords = [];
+  let mainSourceLabel = '';
+  let linkSourceLabel = '';
+  let activeTab = 'subproject';
+  const collapsedState = { subproject: {}, item: {} };
 
-  // 指定項目自訂排序清單
   const ITEM_ORDER = [
-    '講座授課鐘點費(內聘)',
-    '講座授課鐘點費(外聘)',
-    '授課',
-    '諮詢費、輔導費、指導費',
-    '膳宿費',
-    '物品',
-    '雜支',
-    '資料蒐集',
-    '印刷費',
-    '電腦軟體費',
-    '國內旅費',
-    '租車',
-    '材料費',
-    '保險',
-    '場地使用費'
+    '講座授課鐘點費(內聘)', '講座授課鐘點費(外聘)', '授課',
+    '諮詢費、輔導費、指導費', '膳宿費', '物品', '雜支', '資料蒐集',
+    '印刷費', '電腦軟體費', '國內旅費', '租車', '材料費', '保險', '場地使用費'
   ];
 
   function normalizeItemName(name) {
-    return String(name || '')
-      .replace(/（/g, '(')
-      .replace(/）/g, ')')
-      .replace(/\s+/g, '')
-      .trim();
+    return String(name || '').replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, '').trim();
   }
 
   function getItemWeight(itemName) {
@@ -802,13 +371,11 @@
     return norm.includes('鐘點費') || norm.includes('講座');
   }
 
-  // 需計算二代健保之項目：講座鐘點費、諮詢費、授課費（* 0.0211，四捨五入至元）
   function isNhiSubjectItem(itemName) {
     const norm = normalizeItemName(itemName);
     return norm.includes('鐘點費') || norm.includes('諮詢費') || norm.includes('授課');
   }
 
-  // 清理比對用文字（移除括號內費用清單與標點）
   function cleanMatchText(str) {
     return String(str || '')
       .replace(/（[^）]*?(費|雜支|租車|保險)[^）]*?）/g, '')
@@ -825,12 +392,12 @@
       dates.add(d);
       const m = parseInt(d.slice(4, 6), 10);
       const day = parseInt(d.slice(6, 8), 10);
-      dates.add(`${m}/${day}`);
+      dates.add(m + '/' + day);
     });
     const md = s.match(/\b\d{1,2}\/\d{1,2}\b/g) || [];
     md.forEach(d => {
       const parts = d.split('/');
-      dates.add(`${parseInt(parts[0], 10)}/${parseInt(parts[1], 10)}`);
+      dates.add(parseInt(parts[0], 10) + '/' + parseInt(parts[1], 10));
     });
     return dates;
   }
@@ -859,21 +426,13 @@
       const recClean = cleanMatchText(recActRaw.replace(/^\d{8}(\(簽\)|（簽）)?_?/, ''));
       const recDates = extractDates(recActRaw);
 
-      // 日期比對
       recDates.forEach(d => {
-        if (targetDates.has(d)) {
-          score += (d.length === 8 ? 60 : 35);
-        }
+        if (targetDates.has(d)) score += (d.length === 8 ? 60 : 35);
       });
 
-      // 核心字串包含比對
-      if (recClean.length >= 3 && targetClean.includes(recClean)) {
-        score += 50;
-      } else if (targetClean.length >= 3 && recClean.includes(targetClean)) {
-        score += 45;
-      }
+      if (recClean.length >= 3 && targetClean.includes(recClean)) score += 50;
+      else if (targetClean.length >= 3 && recClean.includes(targetClean)) score += 45;
 
-      // 雙字詞重疊比對
       if (recClean.length >= 2 && targetClean.length >= 2) {
         let bigramHits = 0;
         for (let i = 0; i < recClean.length - 1; i++) {
@@ -883,10 +442,7 @@
         score += bigramHits * 6;
       }
 
-      if (score > bestScore) {
-        bestScore = score;
-        bestRec = rec;
-      }
+      if (score > bestScore) { bestScore = score; bestRec = rec; }
     });
 
     return bestScore >= 24 ? bestRec : null;
@@ -895,30 +451,44 @@
   function showError(msg) {
     const box = document.getElementById('alertBox');
     box.style.display = 'block';
-    box.textContent = '⚠️ ' + msg;
+    box.innerHTML = '⚠️ ' + msg;
+  }
+
+  function hideError() {
+    document.getElementById('alertBox').style.display = 'none';
+  }
+
+  function updateStatusBar() {
+    const fileInfoEl = document.getElementById('fileInfo');
+    const mainPart = rawRows.length ? '✅ 總表：' + mainSourceLabel + '（' + rawRows.length + ' 筆）' : '⏳ 尚未載入總表';
+    const linkPart = activityLinkRecords.length ? '✅ 活動連結：' + linkSourceLabel + '（' + activityLinkRecords.length + ' 筆）' : '⚠️ 尚未載入活動連結';
+    const fullText = mainPart + ' ｜ ' + linkPart;
+    fileInfoEl.textContent = fullText;
+    fileInfoEl.title = fullText;
   }
 
   function parseCSV(text) {
-    text = text.replace(/^\uFEFF/, '');
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     const rows = [];
     let row = [], cell = '', inQuotes = false;
     for (let i = 0; i < text.length; i++) {
-      const ch = text[i], next = text[i + 1];
+      const ch = text.charCodeAt(i);
+      const next = text.charCodeAt(i + 1);
       if (inQuotes) {
-        if (ch === '"' && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = false; }
-        else { cell += ch; }
+        if (ch === 34 && next === 34) { cell += '"'; i++; }
+        else if (ch === 34) { inQuotes = false; }
+        else { cell += text[i]; }
       } else {
-        if (ch === '"') { inQuotes = true; }
-        else if (ch === ',') { row.push(cell.trim()); cell = ''; }
-        else if (ch === '\r' && next === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; i++; }
-        else if (ch === '\n' || ch === '\r') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; }
-        else { cell += ch; }
+        if (ch === 34) { inQuotes = true; }
+        else if (ch === 44) { row.push(cell.trim()); cell = ''; }
+        else if (ch === 13 && next === 10) { row.push(cell.trim()); rows.push(row); row = []; cell = ''; i++; }
+        else if (ch === 10 || ch === 13) { row.push(cell.trim()); rows.push(row); row = []; cell = ''; }
+        else { cell += text[i]; }
       }
     }
     if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
     if (rows.length < 2) return [];
-    const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+    const headers = rows[0].map(h => (h.charCodeAt(0) === 0xFEFF ? h.slice(1) : h).trim());
     return rows.slice(1).filter(r => r.some(v => v !== '')).map(r => {
       const obj = {};
       headers.forEach((h, idx) => obj[h] = r[idx] || '');
@@ -944,7 +514,6 @@
     return true;
   }
 
-  // 自動排序權重：未開始 -> 簽呈 -> 執行中 -> 待核銷 -> 完成
   function getStatusWeight(status) {
     const s = (status || '未開始').trim();
     if (s.includes('未開始')) return 1;
@@ -986,9 +555,8 @@
       return { date: '', isSign: false, title: fallbackName, subItem: '', detailNote: '', key: fallbackName };
     }
 
-    // 只取第一個「。」或換行符號之前的內容，句號與換行之後全部截斷（僅留在下方總表顯示）
-    const cardSegment = remark
-      .split(/\r?\n/)[0]
+    const firstLine = remark.split(String.fromCharCode(10))[0].replace(/\r/g, '');
+    const cardSegment = firstLine
       .replace(/\s*@\d{4}年.*$/, '')
       .split('。')[0]
       .replace(/[,，、；;]+$/, '')
@@ -1004,9 +572,9 @@
     const rest = dateMatch[3].trim();
 
     const baseDate = rawDate.length === 8
-      ? `${rawDate.slice(0, 4)}/${rawDate.slice(4, 6)}/${rawDate.slice(6, 8)}`
+      ? rawDate.slice(0, 4) + '/' + rawDate.slice(4, 6) + '/' + rawDate.slice(6, 8)
       : rawDate;
-    const fmtDate = isSign ? `${baseDate} 簽呈` : baseDate;
+    const fmtDate = isSign ? baseDate + ' 簽呈' : baseDate;
 
     const dashSplit = rest.split(/\s*[-－—]\s*/);
     const beforeDash = dashSplit[0].trim();
@@ -1024,20 +592,16 @@
       title: title,
       subItem: subItem,
       detailNote: detailNote,
-      key: `${rawDate}${isSign ? '(簽)' : ''}_${title}`
+      key: rawDate + (isSign ? '(簽)' : '') + '_' + title
     };
   }
 
-  // 期數切換時自動更新對應二代健保費
   document.getElementById('periodSelect').addEventListener('change', function() {
     const val = this.value;
-    if (NHI_FEES[val] !== undefined) {
-      document.getElementById('nhiInput').value = NHI_FEES[val];
-    }
+    if (NHI_FEES[val] !== undefined) document.getElementById('nhiInput').value = NHI_FEES[val];
     render();
   });
 
-  // 分頁切換事件
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', function() {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1088,9 +652,8 @@
 
     const filtered = rawRows.filter(r => matchPeriod(r['期數'], period));
     let baseTotal = 0;
-    let confirmedBaseUsed = 0, confirmedCount = 0;
-    let inProgressUsed = 0, inProgressCount = 0;
-    let usedNhiFee = 0, nhiSubjectBaseUsed = 0;
+    let confirmedBaseUsed = 0;
+    let usedNhiFee = 0;
     let unexecutedCount = 0;
     const groups = {};
 
@@ -1108,15 +671,10 @@
       baseTotal += total;
       if (isConfirmed) {
         confirmedBaseUsed += used;
-        confirmedCount++;
         if (used > 0 && isNhiSubjectItem(r['項目'])) {
-          nhiSubjectBaseUsed += used;
           usedNhiFee += Math.round(used * 1000 * 0.0211) / 1000;
         }
-      } else if (isExecuted) {
-        inProgressUsed += used;
-        inProgressCount++;
-      } else {
+      } else if (!isExecuted) {
         unexecutedCount++;
       }
 
@@ -1134,17 +692,16 @@
     const confirmedTotalUsed = Math.round((confirmedBaseUsed + usedNhiFee) * 1000) / 1000;
     const grandTotal = Math.round((baseTotal + nhiFee) * 1000) / 1000;
     const grandRemain = Math.round((grandTotal - confirmedTotalUsed) * 1000) / 1000;
-    const remainNhi = Math.round((nhiFee - usedNhiFee) * 1000) / 1000;
     const rate = grandTotal > 0 ? (confirmedTotalUsed / grandTotal * 100) : 0;
 
-    document.getElementById('kpiTotal').textContent = `${fmt(grandTotal)} 千元`;
-    document.getElementById('kpiTotalSub').textContent = `CSV經費 ${fmt(baseTotal)} + 二代健保 ${fmt(nhiFee)} 千元`;
-    document.getElementById('kpiUsed').textContent = `${fmt(confirmedTotalUsed)} 千元`;
-    document.getElementById('kpiUsedSub').textContent = `CSV經費 ${fmt(confirmedBaseUsed)} + 二代健保 ${fmt(usedNhiFee)} 千元`;
-    document.getElementById('kpiRemain').textContent = `${fmt(grandRemain)} 千元`;
-    document.getElementById('kpiUnexecSub').textContent = `還有 ${unexecutedCount} 筆尚未開始`;
-    document.getElementById('kpiRate').textContent = `${rate.toFixed(1)}%`;
-    document.getElementById('kpiCountSub').textContent = `公式：已使用經費 ÷ 核定總經費`;
+    document.getElementById('kpiTotal').textContent = fmt(grandTotal) + ' 千元';
+    document.getElementById('kpiTotalSub').textContent = 'CSV經費 ' + fmt(baseTotal) + ' + 二代健保 ' + fmt(nhiFee) + ' 千元';
+    document.getElementById('kpiUsed').textContent = fmt(confirmedTotalUsed) + ' 千元';
+    document.getElementById('kpiUsedSub').textContent = 'CSV經費 ' + fmt(confirmedBaseUsed) + ' + 二代健保 ' + fmt(usedNhiFee) + ' 千元';
+    document.getElementById('kpiRemain').textContent = fmt(grandRemain) + ' 千元';
+    document.getElementById('kpiUnexecSub').textContent = '還有 ' + unexecutedCount + ' 筆尚未開始';
+    document.getElementById('kpiRate').textContent = rate.toFixed(1) + '%';
+    document.getElementById('kpiCountSub').textContent = '公式：已使用經費 ÷ 核定總經費';
 
     const container = document.getElementById('projectsContainer');
     container.innerHTML = '';
@@ -1169,7 +726,7 @@
           if (onlyExecuted && !item._isExecuted) return false;
           if (onlyUnexecuted && item._isExecuted) return false;
           if (keyword) {
-            const text = `${g.key} ${item['子計畫代碼']} ${item['科別']} ${item['活動名稱']} ${item['項目']} ${item['說明用途']} ${item['備註']}`.toLowerCase();
+            const text = (g.key + ' ' + item['子計畫代碼'] + ' ' + item['科別'] + ' ' + item['活動名稱'] + ' ' + item['項目'] + ' ' + item['說明用途'] + ' ' + item['備註']).toLowerCase();
             if (!text.includes(keyword)) return false;
           }
           return true;
@@ -1207,9 +764,7 @@
           }
           activityMap[act.key].budgetSum += it._total;
           activityMap[act.key].usedSum += it._used;
-          if (isLectureItem(it['項目'])) {
-            activityMap[act.key].hasLecture = true;
-          }
+          if (isLectureItem(it['項目'])) activityMap[act.key].hasLecture = true;
           const remarkText = (it['備註'] || '').trim();
           if (remarkText) {
             activityMap[act.key].hasRemark = true;
@@ -1218,7 +773,7 @@
 
           const baseExpense = it['項目'] || it['活動名稱'] || '經費項目';
           const displayExpense = (act.subItem && !baseExpense.includes(act.subItem))
-            ? `${baseExpense}（${act.subItem}）`
+            ? baseExpense + '（' + act.subItem + '）'
             : baseExpense;
 
           activityMap[act.key].expenses.push({
@@ -1243,113 +798,98 @@
       const isCollapsed = !!collapsedState[activeTab][g.key];
 
       const card = document.createElement('div');
-      card.className = `project-card ${getCardColorClass(g.key)} ${isCollapsed ? 'collapsed' : ''}`;
+      card.className = 'project-card ' + getCardColorClass(g.key) + (isCollapsed ? ' collapsed' : '');
       card.dataset.key = g.key;
 
       const tableHeaderHtml = isSubTab
-        ? `<tr>
-             <th>執行狀況</th><th>活動名稱</th><th>支用項目</th>
-             <th class="num">預算總價</th><th class="num">已用經費</th><th>說明用途 / 備註</th>
-           </tr>`
-        : `<tr>
-             <th>執行狀況</th><th>子計畫代碼</th><th>活動名稱</th>
-             <th class="num">預算總價</th><th class="num">已用經費</th><th>說明用途 / 備註</th>
-           </tr>`;
+        ? '<tr><th>執行狀況</th><th>活動名稱</th><th>支用項目</th><th class="num">預算總價</th><th class="num">已用經費</th><th>說明用途 / 備註</th></tr>'
+        : '<tr><th>執行狀況</th><th>子計畫代碼</th><th>活動名稱</th><th class="num">預算總價</th><th class="num">已用經費</th><th>說明用途 / 備註</th></tr>';
 
-      card.innerHTML = `
-        <div class="project-header" title="點擊展開或收合此分組">
-          <div class="project-title-wrap">
-            <span class="toggle-arrow">▼</span>
-            <div class="project-title">${g.key}</div>
-          </div>
-          <div class="project-stats">
-            <span class="stat-pill">核定總價：<strong>${fmt(g.total)}</strong> 千元</span>
-            <span class="stat-pill used">已用經費：<strong>${fmt(g.used)}</strong> 千元</span>
-            <span class="stat-pill remain">還沒花餘額：<strong>${fmt(remain)}</strong> 千元</span>
-            <span class="stat-pill ${hasUnexec ? 'unexec' : 'unexec-zero'}">未執行：<strong>${g.unexecCount}</strong> 筆（${fmt(g.unexecBudget)} 千元）</span>
-            <span class="stat-pill">執行率：<strong>${pct.toFixed(1)}%</strong></span>
-          </div>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      let activityHtml = '';
+      if (isSubTab && showActivityBox && !onlyUnexecuted && activities.length > 0) {
+        const cardsHtml = activities.map(act => {
+          const links = act.matchedLinks;
+          const signUrl = links && links.signUrl ? links.signUrl : '';
+          const wordUrl = links && links.wordUrl ? links.wordUrl : '';
+          const reportUrl = links && links.reportUrl ? links.reportUrl : '';
+          const showMissingReport = act.hasLecture && !reportUrl;
 
-        <div class="project-body">
-          ${(isSubTab && showActivityBox && !onlyUnexecuted && activities.length > 0) ? `
-            <div class="activity-section">
-              <div class="activity-section-title">📅 本子計畫已辦理／進行中活動（共 ${activities.length} 場次／簽呈案）</div>
-              <div class="activity-list">
-                ${activities.map(act => {
-                  const links = act.matchedLinks;
-                  const signUrl = links && links.signUrl ? links.signUrl : '';
-                  const reportUrl = links && links.reportUrl ? links.reportUrl : '';
-                  const showMissingReport = act.hasLecture && !reportUrl;
-                  return `
-                  <div class="activity-item ${act.isSign ? 'is-sign' : ''}">
-                    <div class="activity-item-header">
-                      <div class="activity-name">
-                        ${act.date ? `<span class="activity-date ${act.isSign ? 'sign-badge' : ''}">${act.date}</span>` : ''}
-                        ${act.title}
-                      </div>
-                      <div class="activity-right-col">
-                        <div class="activity-cost">
-                          預算 <strong>${fmt(act.budgetSum)}</strong> / 已用 <strong style="color:#d97706;">${fmt(act.usedSum)}</strong> 千元
-                        </div>
-                        ${(signUrl || reportUrl || showMissingReport) ? `
-                          <div class="doc-links">
-                            ${signUrl ? `<a class="doc-btn sign-link" href="${signUrl}" target="_blank" rel="noopener noreferrer">📄 核章簽呈</a>` : ''}
-                            ${reportUrl ? `<a class="doc-btn report-link" href="${reportUrl}" target="_blank" rel="noopener noreferrer">📑 成果報告</a>` : ''}
-                            ${showMissingReport ? `<span class="doc-btn report-missing" title="此活動包含講座鐘點費，尚待補上傳成果報告">📑 成果報告（缺）</span>` : ''}
-                          </div>
-                        ` : ''}
-                      </div>
-                    </div>
-                    <div class="expense-tags">
-                      ${act.expenses.map(ex => {
-                        const isDone = ex.status.includes('完成');
-                        const pillCls = getExpensePillClass(ex.status);
-                        return `
-                        <div class="expense-tag ${isDone ? 'is-done' : ''}">
-                          <strong>${ex.expenseName}</strong>（<span class="expense-status-pill ${pillCls}">${isDone ? '✓ ' + ex.status : ex.status}</span>｜預算 ${fmt(ex.budget)}${ex.used > 0 ? ` / <span class="amt">已用 ${fmt(ex.used)}</span>` : ''}）
-                          ${ex.detailNote ? `<span class="expense-subnote">↳ ${ex.detailNote}</span>` : ''}
-                        </div>
-                      `}).join('')}
-                    </div>
-                  </div>
-                `}).join('')}
-              </div>
-            </div>
-          ` : ''}
+          let linksHtml = '';
+          if (signUrl || wordUrl || reportUrl || showMissingReport) {
+            linksHtml = '<div class="doc-links">' +
+              (signUrl ? '<a class="doc-btn sign-link" href="' + signUrl + '" target="_blank" rel="noopener noreferrer">📄 核章簽呈</a>' : '') +
+              (wordUrl ? '<a class="doc-btn word-link" href="' + wordUrl + '" target="_blank" rel="noopener noreferrer">📝 簽呈Word</a>' : '') +
+              (reportUrl ? '<a class="doc-btn report-link" href="' + reportUrl + '" target="_blank" rel="noopener noreferrer">📑 成果報告</a>' : '') +
+              (showMissingReport ? '<span class="doc-btn report-missing" title="此活動包含講座鐘點費，尚待補上傳成果報告">📑 成果報告（缺）</span>' : '') +
+              '</div>';
+          }
 
-          ${visibleItems.length > 0 ? `
-            <table>
-              <thead>${tableHeaderHtml}</thead>
-              <tbody>
-                ${visibleItems.map(it => {
-                  const isUnexec = !it._isExecuted;
-                  const secondCol = isSubTab
-                    ? `<strong>${it['活動名稱'] || '-'}</strong>`
-                    : `<strong>${it['子計畫代碼'] || '-'}</strong>`;
-                  const thirdCol = isSubTab
-                    ? `${it['項目'] || '-'}`
-                    : `${it['活動名稱'] || '-'}`;
+          const exHtml = act.expenses.map(ex => {
+            const isDone = ex.status.includes('完成');
+            const pillCls = getExpensePillClass(ex.status);
+            return '<div class="expense-tag ' + (isDone ? 'is-done' : '') + '">' +
+              '<strong>' + ex.expenseName + '</strong>（<span class="expense-status-pill ' + pillCls + '">' + (isDone ? '✓ ' + ex.status : ex.status) + '</span>｜預算 ' + fmt(ex.budget) +
+              (ex.used > 0 ? ' / <span class="amt">已用 ' + fmt(ex.used) + '</span>' : '') + '）' +
+              (ex.detailNote ? '<span class="expense-subnote">↳ ' + ex.detailNote + '</span>' : '') +
+              '</div>';
+          }).join('');
 
-                  return `
-                  <tr class="${isUnexec ? 'row-unexecuted' : ''}">
-                    <td><span class="badge ${getBadgeClass(it['執行狀況'])}">${it['執行狀況'] || '未開始'}</span></td>
-                    <td class="${isUnexec ? 'unexec-text' : ''}">${secondCol}</td>
-                    <td class="${isUnexec ? 'unexec-text' : ''}">${thirdCol}</td>
-                    <td class="num ${isUnexec ? 'unexec-text' : ''}">${fmt(it._total)}</td>
-                    <td class="num" style="font-weight:600; color:${it._used > 0 ? '#d97706' : (isUnexec ? '#dc2626' : '#64748b')};">${fmt(it._used)}</td>
-                    <td style="color:${isUnexec ? '#991b1b' : '#475569'}; font-size:0.83rem;">
-                      ${it['說明用途'] ? `<div>${it['說明用途']}</div>` : ''}
-                      ${it['備註'] ? `<div style="color:${isUnexec ? '#dc2626' : '#7c3aed'};">備註：${it['備註']}</div>` : ''}
-                    </td>
-                  </tr>
-                `}).join('')}
-              </tbody>
-            </table>
-          ` : `<div style="padding:14px 20px; color:var(--muted); font-size:0.88rem;">目前篩選條件下無符合項目（尚有 ${fmt(remain)} 千元未動支）。</div>`}
-        </div>
-      `;
+          return '<div class="activity-item ' + (act.isSign ? 'is-sign' : '') + '">' +
+            '<div class="activity-item-header">' +
+              '<div class="activity-name">' +
+                (act.date ? '<span class="activity-date ' + (act.isSign ? 'sign-badge' : '') + '">' + act.date + '</span>' : '') +
+                act.title +
+              '</div>' +
+              '<div class="activity-right-col">' +
+                '<div class="activity-cost">預算 <strong>' + fmt(act.budgetSum) + '</strong> / 已用 <strong style="color:#d97706;">' + fmt(act.usedSum) + '</strong> 千元</div>' +
+                linksHtml +
+              '</div>' +
+            '</div>' +
+            '<div class="expense-tags">' + exHtml + '</div>' +
+          '</div>';
+        }).join('');
+
+        activityHtml = '<div class="activity-section">' +
+          '<div class="activity-section-title">📅 本子計畫已辦理／進行中活動（共 ' + activities.length + ' 場次／簽呈案）</div>' +
+          '<div class="activity-list">' + cardsHtml + '</div>' +
+        '</div>';
+      }
+
+      let tableHtml = '';
+      if (visibleItems.length > 0) {
+        const rowsHtml = visibleItems.map(it => {
+          const isUnexec = !it._isExecuted;
+          const secondCol = isSubTab ? '<strong>' + (it['活動名稱'] || '-') + '</strong>' : '<strong>' + (it['子計畫代碼'] || '-') + '</strong>';
+          const thirdCol = isSubTab ? (it['項目'] || '-') : (it['活動名稱'] || '-');
+          return '<tr class="' + (isUnexec ? 'row-unexecuted' : '') + '">' +
+            '<td><span class="badge ' + getBadgeClass(it['執行狀況']) + '">' + (it['執行狀況'] || '未開始') + '</span></td>' +
+            '<td class="' + (isUnexec ? 'unexec-text' : '') + '">' + secondCol + '</td>' +
+            '<td class="' + (isUnexec ? 'unexec-text' : '') + '">' + thirdCol + '</td>' +
+            '<td class="num ' + (isUnexec ? 'unexec-text' : '') + '">' + fmt(it._total) + '</td>' +
+            '<td class="num" style="font-weight:600; color:' + (it._used > 0 ? '#d97706' : (isUnexec ? '#dc2626' : '#64748b')) + ';">' + fmt(it._used) + '</td>' +
+            '<td style="color:' + (isUnexec ? '#991b1b' : '#475569') + '; font-size:0.83rem;">' +
+              (it['說明用途'] ? '<div>' + it['說明用途'] + '</div>' : '') +
+              (it['備註'] ? '<div style="color:' + (isUnexec ? '#dc2626' : '#7c3aed') + ';">備註：' + it['備註'] + '</div>' : '') +
+            '</td></tr>';
+        }).join('');
+        tableHtml = '<table><thead>' + tableHeaderHtml + '</thead><tbody>' + rowsHtml + '</tbody></table>';
+      } else {
+        tableHtml = '<div style="padding:14px 20px; color:var(--muted); font-size:0.88rem;">目前篩選條件下無符合項目（尚有 ' + fmt(remain) + ' 千元未動支）。</div>';
+      }
+
+      card.innerHTML =
+        '<div class="project-header" title="點擊展開或收合此分組">' +
+          '<div class="project-title-wrap"><span class="toggle-arrow">▼</span><div class="project-title">' + g.key + '</div></div>' +
+          '<div class="project-stats">' +
+            '<span class="stat-pill">核定總價：<strong>' + fmt(g.total) + '</strong> 千元</span>' +
+            '<span class="stat-pill used">已用經費：<strong>' + fmt(g.used) + '</strong> 千元</span>' +
+            '<span class="stat-pill remain">還沒花餘額：<strong>' + fmt(remain) + '</strong> 千元</span>' +
+            '<span class="stat-pill ' + (hasUnexec ? 'unexec' : 'unexec-zero') + '">未執行：<strong>' + g.unexecCount + '</strong> 筆（' + fmt(g.unexecBudget) + ' 千元）</span>' +
+            '<span class="stat-pill">執行率：<strong>' + pct.toFixed(1) + '%</strong></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="progress-wrap"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
+        '<div class="project-body">' + activityHtml + tableHtml + '</div>';
 
       card.querySelector('.project-header').addEventListener('click', function() {
         const nowCollapsed = card.classList.toggle('collapsed');
@@ -1360,81 +900,142 @@
     });
   }
 
-  function readCsvFileWithFallback(file, callback) {
-    const reader = new FileReader();
-    reader.onload = function(evt) {
-      try {
-        const text = evt.target.result;
-        if (text.includes('\uFFFD')) {
-          const big5Reader = new FileReader();
-          big5Reader.onload = function(e2) { callback(e2.target.result); };
-          big5Reader.readAsText(file, 'Big5');
-        } else {
-          callback(text);
-        }
-      } catch (err) {
-        showError('解析檔案失敗：' + err.message);
-      }
-    };
-    reader.onerror = function() { showError('無法讀取此檔案，請確認檔案未被其他程式鎖定。'); };
-    reader.readAsText(file, 'UTF-8');
-  }
+  function ingestParsedCsv(text, sourceName) {
+    const rows = parseCSV(text);
+    if (!rows.length) {
+      showError('「' + sourceName + '」讀不到任何資料列。');
+      return false;
+    }
+    const cols = Object.keys(rows[0]);
 
-  document.getElementById('csvFile').addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    document.getElementById('alertBox').style.display = 'none';
-    readCsvFileWithFallback(file, function(text) {
-      processText(text, file.name);
-    });
-  });
+    if (cols.includes('總價') || cols.includes('使用經費')) {
+      rawRows = rows;
+      mainSourceLabel = sourceName;
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      updateStatusBar();
+      return true;
+    }
 
-  document.getElementById('linkCsvFile').addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    document.getElementById('alertBox').style.display = 'none';
-    readCsvFileWithFallback(file, function(text) {
-      const rows = parseCSV(text);
-      if (!rows.length || !Object.keys(rows[0]).includes('核章簽呈')) {
-        showError('活動紀錄欄位不符，請確認選取的是「115高優計畫活動紀錄」CSV 檔。');
-        return;
-      }
+    if (cols.includes('核章簽呈') || cols.includes('簽呈Word檔') || cols.includes('簽呈word檔') || cols.includes('成果報告')) {
       activityLinkRecords = rows.map(r => ({
         subproject: (r['子計畫代碼'] || '').trim(),
         activity: (r['活動名稱'] || '').trim(),
         signUrl: (r['核章簽呈'] || '').trim(),
+        wordUrl: (r['簽呈Word檔'] || r['簽呈word檔'] || '').trim(),
         reportUrl: (r['成果報告'] || '').trim(),
         dept: (r['科別'] || '').trim()
       }));
-      alert(`已成功更新 ${activityLinkRecords.length} 筆活動簽呈與成果報告連結！`);
-      if (rawRows.length) render();
-    });
-  });
+      linkSourceLabel = sourceName;
+      updateStatusBar();
+      return true;
+    }
 
-  function processText(text, fileName) {
-    rawRows = parseCSV(text);
-    if (!rawRows.length) {
-      showError('讀不到任何資料列，請確認選取的是包含表格內容的 .csv 檔案。');
-      return;
-    }
-    const cols = Object.keys(rawRows[0]);
-    if (!cols.includes('子計畫代碼') && !cols.includes('總價')) {
-      showError('欄位名稱不符（目前讀到的欄位：' + cols.join('、') + '），請確認選取的是「115高優計畫總表」CSV 檔。');
-      return;
-    }
-    const infoText = `已載入總表：${fileName}（共 ${rawRows.length} 筆資料｜活動連結庫 ${activityLinkRecords.length} 筆）`;
-    const fileInfoEl = document.getElementById('fileInfo');
-    fileInfoEl.textContent = infoText;
-    fileInfoEl.title = infoText;
-    document.getElementById('emptyState').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-    render();
+    showError('「' + sourceName + '」的欄位不符（讀到欄位：' + cols.join('、') + '），無法辨識為總表或活動連結表。');
+    return false;
   }
 
-  ['nhiInput', 'searchInput', 'hideEmptyProject', 'showActivityBox'].forEach(id => {
+  async function syncFromGoogleSheets() {
+    const mainUrl = (CLOUD_CSV_URLS.mainTable || '').trim();
+    const linkUrl = (CLOUD_CSV_URLS.activityLinks || '').trim();
+
+    if (!mainUrl) {
+      updateStatusBar();
+      return;
+    }
+
+    hideError();
+    const syncBtn = document.getElementById('syncCloudBtn');
+    syncBtn.disabled = true;
+    syncBtn.textContent = '⏳ 同步中...';
+    document.getElementById('fileInfo').textContent = '⏳ 正在從 Google 試算表同步最新資料...';
+
+    const cacheBuster = function(url) {
+      return url + (url.indexOf('?') !== -1 ? '&' : '?') + '_t=' + Date.now();
+    };
+
+    try {
+      const tasks = [
+        fetch(cacheBuster(mainUrl)).then(function(r) {
+          if (!r.ok) throw new Error('無法讀取總表網址（HTTP ' + r.status + '）');
+          return r.text();
+        })
+      ];
+
+      if (linkUrl) {
+        tasks.push(
+          fetch(cacheBuster(linkUrl)).then(function(r) {
+            if (!r.ok) throw new Error('無法讀取活動連結網址（HTTP ' + r.status + '）');
+            return r.text();
+          })
+        );
+      }
+
+      const results = await Promise.all(tasks);
+      const nowTime = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+
+      ingestParsedCsv(results[0], '雲端試算表 (' + nowTime + '同步)');
+      if (results[1]) {
+        ingestParsedCsv(results[1], '雲端試算表 (' + nowTime + '同步)');
+      }
+
+      if (rawRows.length) render();
+    } catch (err) {
+      showError('雲端同步失敗：' + err.message + '。<br>若您是從本機資料夾直接雙擊開啟檔案（file:///），部分瀏覽器會基於安全限制阻擋外部連線；請改用右上角「📂 本機匯入 CSV」，或將網頁放到線上空間使用。');
+      document.getElementById('emptyTitle').textContent = '⚠️ 無法直接從本機連線 Google 試算表';
+      document.getElementById('emptyDesc').innerHTML = '請點擊右上角 <strong>「📂 本機匯入 CSV」</strong>（按住 Ctrl 可同時選取總表與活動紀錄兩個 CSV 檔）。';
+      updateStatusBar();
+    } finally {
+      syncBtn.disabled = false;
+      syncBtn.textContent = '🔄 重新同步雲端';
+    }
+  }
+
+  document.getElementById('syncCloudBtn').addEventListener('click', syncFromGoogleSheets);
+
+  function readCsvFileWithFallback(file) {
+    return new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const text = evt.target.result;
+        if (text.indexOf(String.fromCharCode(0xFFFD)) !== -1) {
+          const big5Reader = new FileReader();
+          big5Reader.onload = function(e2) { resolve(e2.target.result); };
+          big5Reader.onerror = function() { reject(new Error('Big5 讀取失敗')); };
+          big5Reader.readAsText(file, 'Big5');
+        } else {
+          resolve(text);
+        }
+      };
+      reader.onerror = function() { reject(new Error('無法讀取檔案「' + file.name + '」')); };
+      reader.readAsText(file, 'UTF-8');
+    });
+  }
+
+  document.getElementById('csvFilesInput').addEventListener('change', async function(e) {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    hideError();
+
+    for (let i = 0; i < files.length; i++) {
+      try {
+        const text = await readCsvFileWithFallback(files[i]);
+        ingestParsedCsv(text, files[i].name);
+      } catch (err) {
+        showError(err.message);
+      }
+    }
+
+    if (rawRows.length) render();
+    e.target.value = '';
+  });
+
+  ['nhiInput', 'searchInput', 'hideEmptyProject', 'showActivityBox'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', render);
     document.getElementById(id).addEventListener('change', render);
   });
+
+  window.addEventListener('DOMContentLoaded', syncFromGoogleSheets);
 </script>
 </body>
 </html>
