@@ -344,6 +344,67 @@
       background: rgba(241, 245, 249, 0.85); padding: 2px 6px; border-radius: 4px;
       display: inline-block;
     }
+    /* 法規上限檢核欄位與警示樣式 */
+    .matrix-table th.col-reg-hdr {
+      background: #4338ca; min-width: 158px;
+    }
+    .matrix-table td.cell-reg {
+      background: #f8fafc; border-left: 2px solid #cbd5e1; text-align: right;
+    }
+    .matrix-table td.cell-reg.reg-near {
+      background: #fef3c7 !important; border-left: 3px solid #f59e0b;
+    }
+    .matrix-table td.cell-reg.reg-over {
+      background: #fee2e2 !important; border-left: 3px solid #dc2626;
+    }
+    .reg-near-tag {
+      display: inline-block; background: #f59e0b; color: #ffffff;
+      font-size: 0.71rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-top: 3px;
+      box-shadow: 0 1px 2px rgba(180, 83, 9, 0.25);
+    }
+    .reg-over-tag {
+      display: inline-block; background: #dc2626; color: #ffffff;
+      font-size: 0.71rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-top: 3px;
+      box-shadow: 0 1px 2px rgba(185, 28, 28, 0.25);
+    }
+    .reg-ok-tag {
+      display: inline-block; background: #e0e7ff; color: #3730a3;
+      font-size: 0.7rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-top: 3px;
+    }
+    /* 滑鼠懸停法規說明 Tooltip */
+    .reg-info-wrap {
+      position: relative; display: inline-flex; align-items: center;
+      margin-left: 5px; vertical-align: middle; cursor: help;
+    }
+    .reg-info-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc;
+      font-size: 0.7rem; font-weight: 800; font-style: normal; line-height: 1;
+      transition: all 0.15s;
+    }
+    .reg-info-wrap:hover .reg-info-icon {
+      background: #3730a3; color: #ffffff;
+    }
+    .reg-tooltip {
+      visibility: hidden; opacity: 0; pointer-events: none;
+      position: absolute; left: 0; top: 24px; z-index: 999;
+      width: 295px; white-space: normal; text-align: left;
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 8px; padding: 10px 12px; font-size: 0.78rem; font-weight: 400;
+      line-height: 1.5; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.32);
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+    .reg-info-wrap:hover .reg-tooltip {
+      visibility: visible; opacity: 1;
+    }
+    .reg-tooltip-title {
+      font-weight: 700; color: #93c5fd; margin-bottom: 4px; font-size: 0.8rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 3px;
+    }
+    .matrix-table td.cell-item:hover {
+      z-index: 50;
+    }
   </style>
 </head>
 <body>
@@ -464,6 +525,91 @@
     '資料蒐集': { A: 7.22, B: 7.74, C: 7.7 },
     '印刷費': { A: 24.6 },
     '國內旅費': { A: 28, B: 4, C: 6 }
+  };
+
+  // 現行《補助高中優質化輔助方案經費要點》第三點附件基準表規定
+  // type: 'pct' (佔經常門核定總經費比例上限) | 'fixed' (每學年度固定金額上限，單位千元) | 'note' (無全校總額上限，僅單次/核實規定)
+  const REGULATION_RULES = {
+    '講座授課鐘點費(內聘)': {
+      type: 'pct', maxPct: 30, groupKey: 'LECTURE_GROUP', groupLabel: '鐘點/授課費合計',
+      limitText: '不超過經常門核定總經費 30%（與外聘鐘點、授課費合併計算）',
+      noteText: '含講座及授課鐘點費總額，不超過經常門核定總經費 30% 為原則。'
+    },
+    '講座授課鐘點費(外聘)': {
+      type: 'pct', maxPct: 30, groupKey: 'LECTURE_GROUP', groupLabel: '鐘點/授課費合計',
+      limitText: '不超過經常門核定總經費 30%（與內聘鐘點、授課費合併計算）',
+      noteText: '含講座及授課鐘點費總額，不超過經常門核定總經費 30% 為原則。'
+    },
+    '授課': {
+      type: 'pct', maxPct: 30, groupKey: 'LECTURE_GROUP', groupLabel: '鐘點/授課費合計',
+      limitText: '不超過經常門核定總經費 30%（與內/外聘鐘點費合併計算）',
+      noteText: '含講座及授課鐘點費總額，不超過經常門核定總經費 30% 為原則。'
+    },
+    '諮詢費、輔導費、指導費': {
+      type: 'note',
+      limitText: '無固定比例上限（核實編列）',
+      noteText: '依「中央政府各機關學校出席費及稿費支給要點」核實編列。'
+    },
+    '膳宿費': {
+      type: 'pct', maxPct: 10,
+      limitText: '不超過經常門核定總經費 10%',
+      noteText: '依「教育部及所屬機關（構）辦理各類會議講習訓練與研討（習）會管理要點」辦理。'
+    },
+    '物品': {
+      type: 'pct', maxPct: 20,
+      limitText: '不超過經常門核定總經費 20%',
+      noteText: '物品單價不得逾 1 萬元，且以非屬學校內固定支出者為限。'
+    },
+    '雜支': {
+      type: 'pct', maxPct: 20,
+      limitText: '不超過經常門核定總經費 20%',
+      noteText: '得編列課程相關耗材及文具、紙張、資訊耗材、郵資等辦公事務費。'
+    },
+    '資料蒐集': {
+      type: 'fixed', maxAmt: 30,
+      limitText: '每學年度以新臺幣 3 萬元（30 千元）為限',
+      noteText: '每學年度上限 30 千元；限購置或影印必需之參考圖書資料。'
+    },
+    '印刷費': {
+      type: 'pct', maxPct: 10,
+      limitText: '不超過經常門核定總經費 10%',
+      noteText: '不得支用於校刊編輯與印刷費、演出費及招生紀念品製作費。'
+    },
+    '電腦軟體費': {
+      type: 'pct', maxPct: 10,
+      limitText: '不超過經常門核定總經費 10%',
+      noteText: '全名為「電腦軟體服務費」（含軟體設計、系統維護、授權使用、雲端服務等），單價需在 1 萬元以下。'
+    },
+    '國內旅費': {
+      type: 'note',
+      limitText: '無固定比例上限（核實編列）',
+      noteText: '依「國內出差旅費報支要點」核實編列；不得支用於校車及隨車人員交通費。'
+    },
+    '租車': {
+      type: 'note',
+      limitText: '每車每日補助最高 12 千元（無全校總額上限）',
+      noteText: '每車每日補助最高 1 萬 2 千元（12 千元）；法規無設定全計畫總額上限。'
+    },
+    '材料費': {
+      type: 'pct', maxPct: 20,
+      limitText: '不超過經常門核定總經費 20%（另每人每次補助 200 元）',
+      noteText: '全計畫不超過經常門核定總經費 20% 為原則；另依參與計畫之人數計算，每人每次補助 200 元。'
+    },
+    '保險': {
+      type: 'note',
+      limitText: '無固定比例上限（核實編列）',
+      noteText: '非文康活動性質之活動，得為核予公假之參加人員投保平安保險。'
+    },
+    '場地使用費': {
+      type: 'note',
+      limitText: '無固定比例上限（僅限校外場地）',
+      noteText: '不補助內部（校內）場地使用費，僅限辦理研討/研習會所需租借校外場地。'
+    },
+    '學生獎助學金': {
+      type: 'pct', maxPct: 15,
+      limitText: '不超過經常門核定總經費 15% 為限',
+      noteText: '含學生入學獎學金及獎助學金總額（學業成績每學期每人最高 1 萬元；期中/證照/競賽等單項最高 5 千元），發放以現金為限。'
+    }
   };
 
   const SUB_GROUPS = ['A-1', 'A-2', 'A-3', 'B-1', 'B-2', 'B-3', 'C-1', 'C-2', 'C-3'];
@@ -855,7 +1001,7 @@
   // =========================================================================
   // 渲染第3分頁：預算分析交叉統計表（項目 × A-1～C-3，含動態合併儲存格與勻支雙軌切換）
   // =========================================================================
-  function renderMatrixTab(filtered, period, keyword, container) {
+  function renderMatrixTab(filtered, period, keyword, container, currentOpsBudget, nhiFee, usedNhiFee) {
     const itemSet = new Set(ITEM_ORDER);
     const matrix = {}; // matrix[itemName][subGroup] = { budget, confirmedUsed }
 
@@ -912,6 +1058,112 @@
         return a.localeCompare(b, 'zh-TW');
       });
 
+    // 1.5 計算各經費項目（以及鐘點費合併群組）在全校經常門中的法規上限檢核
+    const itemTotalUsedMap = {};
+    const itemTotalBudgetMap = {};
+    Object.keys(matrix).forEach(itName => {
+      let uSum = 0;
+      let bSum = 0;
+      SUB_GROUPS.forEach(sg => {
+        const c = matrix[itName][sg];
+        if (!c) return;
+        if (sg === 'A-3' && itName !== '學生獎助學金') return;
+        uSum += c.confirmedUsed;
+        bSum += c.budget;
+      });
+      itemTotalUsedMap[itName] = Math.round(uSum * 1000) / 1000;
+      itemTotalBudgetMap[itName] = Math.round(bSum * 1000) / 1000;
+    });
+
+    const lectureItems = ['講座授課鐘點費(內聘)', '講座授課鐘點費(外聘)', '授課'];
+    const lectureGroupUsed = Math.round(lectureItems.reduce((acc, k) => acc + (itemTotalUsedMap[k] || 0), 0) * 1000) / 1000;
+    const lectureGroupBudget = Math.round(lectureItems.reduce((acc, k) => acc + (itemTotalBudgetMap[k] || 0), 0) * 1000) / 1000;
+
+    const regAlerts = [];
+    const regCheckedGroups = new Set();
+
+    function evaluateRegulation(itemName) {
+      const rule = REGULATION_RULES[itemName];
+      if (!rule) return { status: 'none', html: '<span style="color:#94a3b8; font-size:0.78rem;">—</span>' };
+      if (rule.type === 'note') {
+        return {
+          status: 'note',
+          html: '<div class="m-sub" style="color:#475569;">無比例上限</div><div style="font-size:0.7rem; color:#94a3b8;">核實支用</div>'
+        };
+      }
+
+      const isLectureGroup = rule.groupKey === 'LECTURE_GROUP';
+      const evalUsed = isLectureGroup ? lectureGroupUsed : (itemTotalUsedMap[itemName] || 0);
+      const groupPrefix = isLectureGroup ? '<div style="font-size:0.69rem; color:#4338ca; font-weight:700;">鐘點/授課合計</div>' : '';
+
+      if (rule.type === 'pct') {
+        const sharePct = currentOpsBudget > 0 ? (evalUsed / currentOpsBudget * 100) : 0;
+        const marginPct = rule.maxPct - sharePct; // 距離上限還剩幾個百分點
+        const maxAllowedAmt = Math.round(currentOpsBudget * (rule.maxPct / 100) * 1000) / 1000;
+        const isOver = sharePct > rule.maxPct + 0.001;
+        const isNear = !isOver && marginPct < 3; // 距離上限 < 3%
+
+        const alertKey = isLectureGroup ? 'LECTURE_GROUP' : itemName;
+        if (!regCheckedGroups.has(alertKey)) {
+          regCheckedGroups.add(alertKey);
+          const label = isLectureGroup ? '講座鐘點/授課費（三項合計）' : itemName;
+          if (isOver) {
+            regAlerts.push('🚨 <strong>' + label + '</strong>：已達經常門 <strong>' + sharePct.toFixed(2) + '%</strong>（' + fmt(evalUsed) + ' 千元），已超過法規上限 <strong>' + rule.maxPct + '%</strong>（' + fmt(maxAllowedAmt) + ' 千元）！');
+          } else if (isNear) {
+            regAlerts.push('⚠️ <strong>' + label + '</strong>：已達經常門 <strong>' + sharePct.toFixed(2) + '%</strong>（' + fmt(evalUsed) + ' 千元），距離法規上限 ' + rule.maxPct + '%（' + fmt(maxAllowedAmt) + ' 千元）<strong>僅剩 ' + marginPct.toFixed(2) + '%</strong>！');
+          }
+        }
+
+        const badge = isOver
+          ? '<div class="reg-over-tag">🚨 超出法規 +' + Math.abs(marginPct).toFixed(1) + '%</div>'
+          : (isNear
+              ? '<div class="reg-near-tag">⚠️ 距上限僅 ' + marginPct.toFixed(1) + '%</div>'
+              : '<div class="reg-ok-tag">上限 ' + rule.maxPct + '%（' + fmt(maxAllowedAmt) + '）</div>');
+
+        return {
+          status: isOver ? 'over' : (isNear ? 'near' : 'ok'),
+          html: groupPrefix +
+            '<div class="m-main" style="color:' + (isOver ? '#dc2626' : (isNear ? '#b45309' : '#1e293b')) + ';">' + sharePct.toFixed(1) + '% <span style="font-size:0.74rem; color:#64748b; font-weight:400;">/ ' + rule.maxPct + '%</span></div>' +
+            badge
+        };
+      }
+
+      if (rule.type === 'fixed') {
+        const capAmt = rule.maxAmt; // 30 千元（每學年度）
+        const shareOfCap = capAmt > 0 ? (evalUsed / capAmt * 100) : 0;
+        const marginPctOfCap = 100 - shareOfCap; // 距離上限金額還剩 < 3%（即 > 29.1 千元）
+        const remainCap = Math.round((capAmt - evalUsed) * 1000) / 1000;
+        const isOver = evalUsed > capAmt + 0.0001;
+        const isNear = !isOver && marginPctOfCap < 3;
+
+        if (!regCheckedGroups.has(itemName)) {
+          regCheckedGroups.add(itemName);
+          if (isOver) {
+            regAlerts.push('🚨 <strong>' + itemName + '</strong>：已累計使用 <strong>' + fmt(evalUsed) + ' 千元</strong>，已超過每學年度法規上限 <strong>' + fmt(capAmt) + ' 千元</strong>！');
+          } else if (isNear) {
+            regAlerts.push('⚠️ <strong>' + itemName + '</strong>：已累計使用 <strong>' + fmt(evalUsed) + ' 千元</strong>，距離每學年度上限 ' + fmt(capAmt) + ' 千元<strong>僅剩 ' + fmt(remainCap) + ' 千元（' + marginPctOfCap.toFixed(1) + '%）</strong>！');
+          }
+        }
+
+        const badge = isOver
+          ? '<div class="reg-over-tag">🚨 超出上限 +' + fmt(Math.abs(remainCap)) + '</div>'
+          : (isNear
+              ? '<div class="reg-near-tag">⚠️ 距上限僅剩 ' + fmt(remainCap) + '</div>'
+              : '<div class="reg-ok-tag">學年度上限 ' + fmt(capAmt) + ' 千元</div>');
+
+        return {
+          status: isOver ? 'over' : (isNear ? 'near' : 'ok'),
+          html: '<div class="m-main" style="color:' + (isOver ? '#dc2626' : (isNear ? '#b45309' : '#1e293b')) + ';">' + fmt(evalUsed) + ' <span style="font-size:0.74rem; color:#64748b; font-weight:400;">/ ' + fmt(capAmt) + ' 千</span></div>' +
+            badge
+        };
+      }
+
+      return { status: 'none', html: '—' };
+    }
+
+    // 預先執行全項目法規掃描，確保上方警示横幅完整呈現
+    sortedItems.forEach(it => evaluateRegulation(it));
+
     // 2. 檢核第1期「僅列大計畫總額（未細分至A-1/A-2）」的上限超支狀態
     const groupCapAlerts = [];
     const groupOverMap = {}; // groupOverMap[itemName + '|' + planLetter] = { cap, usedSum, budgetSum, overAmt }
@@ -957,6 +1209,10 @@
       ? '<div class="cap-banner">🚨 <strong>大計畫合併上限超支警示（第1期核定表未細分至A-1/A-2之科目）：</strong><br>' + groupCapAlerts.join('<br>') + '</div>'
       : '';
 
+    const regAlertHtml = regAlerts.length > 0
+      ? '<div class="cap-banner" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;">⚖️ <strong>教育部高優經費法規上限預警（經常門核定基準 ' + fmt(currentOpsBudget) + ' 千元｜距上限 &lt; 3% 或超標提醒）：</strong><br>' + regAlerts.join('<br>') + '</div>'
+      : '';
+
     wrapper.innerHTML =
       '<div class="matrix-toolbar">' +
         '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">' +
@@ -979,15 +1235,16 @@
           '<span><i class="legend-dot" style="background:#2563eb;"></i>正常執行 (&lt;85%)</span>' +
         '</div>' +
       '</div>' +
+      regAlertHtml +
       capAlertHtml +
       '<div class="matrix-scroll">' +
         '<table class="matrix-table" id="budgetMatrixTable"></table>' +
       '</div>' +
       '<div class="matrix-footnote">' +
-        '💡 <strong>統計、合併儲存格與勻支說明：</strong><br>' +
-        '1. <strong>同計畫合併儲存格顯示</strong>：第 1 期核定表中僅列大計畫總額、未細分至子計畫的科目（<strong>雜支、物品、資料蒐集、國內旅費、印刷費[A]</strong>），已自動將同計畫欄位（如 <code>A-1 + A-2</code>、<code>B-1～B-3</code>、<code>C-1～C-3</code>）合併為單一儲存格，並附上各細項花費小字。<br>' +
-        '2. <strong>勻支雙軌切換</strong>：在總表備註加上 <code>[勻支:C-3]</code> 或 <code>[勻支:B-2|講座授課鐘點費(外聘)]</code> 後，切換<strong>「🔄 業務帳」</strong>可查看勻支後的實際支用分布；切換<strong>「📑 會計帳」</strong>則維持原核定科目控管。<br>' +
-        '3. <strong>僅計入「完成」項目與綠色標籤</strong>：本表僅統計「完成」項目；達成核定預算（100%）時自動顯示綠色 <span class="done-tag" style="margin:0;">✓ 已完成</span> 標籤；<code>A-3</code> 僅關聯「學生獎助學金」。' +
+        '💡 <strong>法規基準、合併儲存格與勻支說明：</strong><br>' +
+        '1. <strong>法規上限檢核（分母 = 經常門核定總經費 ' + fmt(currentOpsBudget) + ' 千元）</strong>：依國教署《補助高中優質化輔助方案經費要點》，講座鐘點/授課費三項合計上限 <strong>30%</strong>、物品/雜支/材料費上限 <strong>20%</strong>、學生獎助學金上限 <strong>15%</strong>、印刷/膳宿/電腦軟體上限 <strong>10%</strong>、資料蒐集每學年度上限 <strong>30 千元</strong>（資本門設備費 218 千元已於分母排除）。當距離上限 <strong>&lt; 3%</strong> 時自動亮起橘黃色醒目警示；滑鼠移至各項目旁的 <span class="reg-info-icon" style="display:inline-flex;">i</span> 可檢視詳細法規規定。<br>' +
+        '2. <strong>同計畫合併儲存格顯示</strong>：第 1 期核定表中僅列大計畫總額之科目（<strong>雜支、物品、資料蒐集、國內旅費、印刷費[A]</strong>），已自動合併同計畫欄位並附上各細項花費小字。<br>' +
+        '3. <strong>勻支雙軌連動</strong>：法規上限檢核與表格金額皆隨上方<strong>「🔄 業務帳（含勻支流向）」</strong>與<strong>「📑 會計帳（原核定歸屬）」</strong>即時連動。' +
       '</div>';
 
     // 綁定切換按鈕事件
@@ -1026,6 +1283,7 @@
       '<th class="plan-c-hdr">C-2</th>' +
       '<th class="plan-c-hdr">C-3</th>' +
       '<th class="col-total-hdr">項目合計</th>' +
+      '<th class="col-reg-hdr" title="依經常門核定總經費計算之法規上限檢核">法規上限檢核</th>' +
       '</tr></thead>';
 
     let tbodyHtml = '<tbody>';
@@ -1067,7 +1325,19 @@
       let rowUsed = 0;
       const hasGroupCap = (period === '1' && PERIOD1_GROUP_CAPS[itemName]);
 
-      let cellsHtml = '<td class="cell-item">' + itemName +
+      const ruleObj = REGULATION_RULES[itemName];
+      const infoTooltipHtml = ruleObj
+        ? '<span class="reg-info-wrap">' +
+            '<i class="reg-info-icon">i</i>' +
+            '<div class="reg-tooltip">' +
+              '<div class="reg-tooltip-title">📜 ' + itemName + '｜法規上限規定</div>' +
+              '<div><strong>上限標準：</strong>' + ruleObj.limitText + '</div>' +
+              '<div style="margin-top:4px; color:#cbd5e1;"><strong>執行規範：</strong>' + ruleObj.noteText + '</div>' +
+            '</div>' +
+          '</span>'
+        : '';
+
+      let cellsHtml = '<td class="cell-item">' + itemName + infoTooltipHtml +
         (hasGroupCap ? '<span class="group-cap-note">※ 大計畫合併計算上限</span>' : '') +
         '</td>';
 
@@ -1190,6 +1460,10 @@
           '</td>';
       }
 
+      const regRes = evaluateRegulation(itemName);
+      const regTdCls = 'cell-reg' + (regRes.status === 'over' ? ' reg-over' : (regRes.status === 'near' ? ' reg-near' : ''));
+      cellsHtml += '<td class="' + regTdCls + '">' + regRes.html + '</td>';
+
       tbodyHtml += '<tr>' + cellsHtml + '</tr>';
     });
 
@@ -1223,6 +1497,7 @@
     } else {
       footerHtml += '<td class="cell-total" style="background:#0f172a !important;"><div class="m-main"><span style="color:#fbbf24;">' + fmt(grandUsed) + '</span> / ' + fmt(grandBudget) + '</div><div class="m-sub">' + grandPct.toFixed(1) + '%</div></td>';
     }
+    footerHtml += '<td class="cell-total" style="background:#312e81 !important;"><div class="m-main" style="color:#c7d2fe;">分母 ' + fmt(currentOpsBudget) + ' 千</div><div class="m-sub">不含資本門 218 千</div></td>';
     footerHtml += '</tr></tbody>';
 
     table.innerHTML = theadHtml + tbodyHtml + footerHtml;
@@ -1329,9 +1604,9 @@
     const container = document.getElementById('projectsContainer');
     container.innerHTML = '';
 
-    // 若目前位於第3分頁「預算分析」，呼叫交叉矩陣渲染函式
+    // 若目前位於第3分頁「預算分析」，呼叫交叉矩陣渲染函式（grandTotal 為該期經常門核定總經費）
     if (activeTab === 'matrix') {
-      renderMatrixTab(filtered, period, keyword, container);
+      renderMatrixTab(filtered, period, keyword, container, grandTotal, nhiFee, usedNhiFee);
       return;
     }
 
