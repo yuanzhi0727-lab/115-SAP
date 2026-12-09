@@ -13,7 +13,7 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 1280px; margin: 0 auto; }
+    .container { max-width: 1320px; margin: 0 auto; }
     html { overflow-y: scroll; }
     header {
       background: var(--card); padding: 18px 22px; border-radius: 12px;
@@ -76,7 +76,7 @@
     .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
     .tab-bar {
-      display: flex; gap: 10px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
       border-bottom: 2px solid #cbd5e1; padding-bottom: 0;
     }
     .tab-btn {
@@ -231,6 +231,119 @@
       text-align: center; padding: 60px 20px; background: var(--card);
       border-radius: 12px; color: var(--muted); border: 2px dashed var(--border);
     }
+
+    /* ================= 交叉統計表（預算分析）專用樣式 ================= */
+    .matrix-wrapper {
+      background: var(--card); border-radius: 12px; border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07); overflow: hidden; margin-bottom: 24px;
+    }
+    .matrix-toolbar {
+      padding: 14px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .mode-switch-group {
+      display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 8px; gap: 4px; flex-wrap: wrap;
+    }
+    .mode-btn {
+      padding: 6px 13px; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+      color: #475569; background: transparent; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn:hover { color: #0f172a; }
+    .mode-btn.active {
+      background: #ffffff; color: var(--primary); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .matrix-legend {
+      display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #475569; align-items: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle;
+    }
+    .matrix-scroll { overflow-x: auto; width: 100%; }
+    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 1080px; }
+    .matrix-table th, .matrix-table td {
+      padding: 9px 10px; border: 1px solid #e2e8f0; text-align: right; vertical-align: middle;
+    }
+    .matrix-table th {
+      background: #1e293b; color: #ffffff; text-align: center; font-weight: 700; position: sticky; top: 0; z-index: 2;
+    }
+    .matrix-table th.col-item {
+      text-align: left; min-width: 175px; position: sticky; left: 0; z-index: 3; background: #0f172a;
+    }
+    .matrix-table th.plan-a-hdr { background: #1d4ed8; }
+    .matrix-table th.plan-b-hdr { background: #0f766e; }
+    .matrix-table th.plan-c-hdr { background: #6d28d9; }
+    .matrix-table th.col-total-hdr { background: #334155; min-width: 118px; }
+
+    .matrix-table td.cell-item {
+      text-align: left; font-weight: 700; color: #0f172a; background: #f8fafc;
+      position: sticky; left: 0; z-index: 1; white-space: nowrap;
+    }
+    .matrix-table tr:hover td.cell-item { background: #f1f5f9; }
+    .matrix-table tr:hover td { background-color: #f8fafc; }
+
+    .cell-zero { color: #cbd5e1; text-align: center !important; }
+    .cell-normal { background-color: #ffffff; }
+    .cell-done { background-color: #f0fdf4 !important; }
+    .cell-warn { background-color: #fffbeb !important; }
+    .cell-over { background-color: #fef2f2 !important; }
+
+    .m-main { font-weight: 700; font-size: 0.88rem; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .m-sub { font-size: 0.74rem; color: #64748b; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .m-bar-wrap {
+      width: 100%; height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 4px; overflow: hidden;
+    }
+    .m-bar { height: 100%; background: #2563eb; border-radius: 2px; }
+    .cell-done .m-bar { background: #16a34a; }
+    .cell-warn .m-bar { background: #d97706; }
+    .cell-over .m-bar { background: #dc2626; }
+
+    .over-tag {
+      display: inline-block; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+      font-size: 0.7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-top: 3px;
+    }
+    .done-tag {
+      display: inline-block; background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-top: 3px;
+    }
+    .warn-tag {
+      display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      font-size: 0.7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-top: 3px;
+    }
+    .group-cap-note {
+      display: block; font-size: 0.7rem; color: #7c3aed; font-weight: 600; margin-top: 2px;
+    }
+    .matrix-table td.cell-total {
+      background: #f1f5f9 !important; font-weight: 700; border-left: 2px solid #cbd5e1;
+    }
+    .matrix-table tr.row-grand-total td {
+      background: #1e293b !important; color: #ffffff !important; font-weight: 700; border-top: 2px solid #0f172a;
+    }
+    .matrix-table tr.row-grand-total td .m-main { color: #ffffff; }
+    .matrix-table tr.row-grand-total td .m-sub { color: #cbd5e1; }
+    .matrix-table tr.row-grand-total td.cell-item { background: #0f172a !important; color: #ffffff !important; }
+    .matrix-footnote {
+      padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+      font-size: 0.82rem; color: #475569; line-height: 1.6;
+    }
+    .cap-banner {
+      padding: 12px 20px; background: #fef2f2; border-bottom: 1px solid #fecaca;
+      color: #991b1b; font-size: 0.86rem; line-height: 1.55;
+    }
+    .transfer-badge {
+      display: inline-block; padding: 1px 7px; border-radius: 5px;
+      font-size: 0.74rem; font-weight: 700; margin-left: 4px; vertical-align: baseline;
+    }
+    .transfer-badge.out {
+      background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe;
+    }
+    .transfer-badge.in {
+      background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+    }
+    .merged-breakdown {
+      font-size: 0.72rem; color: #475569; margin-top: 3px;
+      background: rgba(241, 245, 249, 0.85); padding: 2px 6px; border-radius: 4px;
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -288,28 +401,29 @@
     <div class="tab-bar">
       <button type="button" class="tab-btn active" data-tab="subproject">📋 子計畫分頁</button>
       <button type="button" class="tab-btn" data-tab="item">💰 經費項目分頁</button>
+      <button type="button" class="tab-btn" data-tab="matrix">📊 預算分析（項目×子計畫）</button>
     </div>
 
-    <div class="filter-bar">
+    <div class="filter-bar" id="mainFilterBar">
       <div class="filter-left">
         <div class="control-group">
           <label for="searchInput" id="searchLabel">搜尋子計畫/活動：</label>
           <input type="text" id="searchInput" placeholder="例如：國文科 或 A-1-06" style="width:200px;" />
         </div>
-        <div class="control-group">
+        <div class="control-group" id="onlyExecutedGroup">
           <label><input type="checkbox" id="onlyExecuted" /> 僅顯示「已執行 / 進行中」</label>
         </div>
-        <div class="control-group filter-highlight">
+        <div class="control-group filter-highlight" id="onlyUnexecutedGroup">
           <label><input type="checkbox" id="onlyUnexecuted" /> 僅顯示「未執行（未開始）」</label>
         </div>
-        <div class="control-group">
+        <div class="control-group" id="hideEmptyGroup">
           <label><input type="checkbox" id="hideEmptyProject" /> <span id="hideEmptyLabel">隱藏全部未動支子計畫</span></label>
         </div>
         <div class="control-group" id="activityBoxToggleGroup">
           <label><input type="checkbox" id="showActivityBox" checked /> 顯示活動彙整</label>
         </div>
       </div>
-      <div class="filter-right">
+      <div class="filter-right" id="expandCollapseGroup">
         <button type="button" class="btn-toggle-all" id="expandAllBtn">▼ 全部展開</button>
         <button type="button" class="btn-toggle-all" id="collapseAllBtn">▶ 全部收合</button>
       </div>
@@ -340,21 +454,72 @@
 
   const NHI_FEES = { '1': 4.686, '2': 4.482, 'ALL': 9.168 };
 
+  // =========================================================================
+  // 第1期核定表「僅列大計畫總額（未細分至A-1/A-2）」之上限檢核規則（單位：千元）
+  // 計算時會自動把該大計畫底下所有子計畫（如 A-1 + A-2）加總比對是否超過此上限
+  // =========================================================================
+  const PERIOD1_GROUP_CAPS = {
+    '雜支': { A: 20, B: 2.834, C: 5.5 },
+    '物品': { A: 15.72, B: 4.68, C: 10.95 },
+    '資料蒐集': { A: 7.22, B: 7.74, C: 7.7 },
+    '印刷費': { A: 24.6 },
+    '國內旅費': { A: 28, B: 4, C: 6 }
+  };
+
+  const SUB_GROUPS = ['A-1', 'A-2', 'A-3', 'B-1', 'B-2', 'B-3', 'C-1', 'C-2', 'C-3'];
+
   let rawRows = [];
   let activityLinkRecords = [];
   let mainSourceLabel = '';
   let linkSourceLabel = '';
-  let activeTab = 'subproject';
+  let activeTab = 'subproject'; // 'subproject' | 'item' | 'matrix'
+  let matrixMode = 'compare';   // 'compare' | 'remain' | 'budget' | 'used'
+  let matrixPerspective = 'operational'; // 'operational' (業務帳：含勻支實際流向) | 'accounting' (會計帳：原核定編列科目)
+  
   const collapsedState = { subproject: {}, item: {} };
 
   const ITEM_ORDER = [
     '講座授課鐘點費(內聘)', '講座授課鐘點費(外聘)', '授課',
     '諮詢費、輔導費、指導費', '膳宿費', '物品', '雜支', '資料蒐集',
-    '印刷費', '電腦軟體費', '國內旅費', '租車', '材料費', '保險', '場地使用費'
+    '印刷費', '電腦軟體費', '國內旅費', '租車', '材料費', '保險', '場地使用費', '學生獎助學金'
   ];
 
   function normalizeItemName(name) {
     return String(name || '').replace(/（/g, '(').replace(/）/g, ')').replace(/\s+/g, '').trim();
+  }
+
+  // 統一交叉統計表的項目名稱（如 授課費(0.505) 統一歸入 授課）
+  function canonicalMatrixItemName(name) {
+    const raw = String(name || '').trim();
+    if (!raw) return '未分類項目';
+    const norm = normalizeItemName(raw);
+    if (norm.startsWith('授課')) return '授課';
+    if (norm.includes('內聘')) return '講座授課鐘點費(內聘)';
+    if (norm.includes('外聘')) return '講座授課鐘點費(外聘)';
+    if (norm.includes('諮詢') || norm.includes('輔導') || norm.includes('指導')) return '諮詢費、輔導費、指導費';
+    if (norm.includes('膳宿')) return '膳宿費';
+    if (norm.startsWith('物品')) return '物品';
+    if (norm.startsWith('雜支')) return '雜支';
+    if (norm.includes('資料蒐集')) return '資料蒐集';
+    if (norm.includes('印刷')) return '印刷費';
+    if (norm.includes('電腦軟體')) return '電腦軟體費';
+    if (norm.includes('國內旅費')) return '國內旅費';
+    if (norm.startsWith('租車')) return '租車';
+    if (norm.includes('材料')) return '材料費';
+    if (norm.startsWith('保險')) return '保險';
+    if (norm.includes('場地')) return '場地使用費';
+    if (norm.includes('獎助學金') || norm.includes('獎學金')) return '學生獎助學金';
+    return raw;
+  }
+
+  // 將細項子計畫代碼（如 A-1-01南科學）統括歸入 A-1 ~ C-3
+  function extractSubGroup(code) {
+    const s = String(code || '').trim().toUpperCase();
+    const m = s.match(/^([ABC]-[123])(?=$|[^0-9])/);
+    if (m) return m[1];
+    const m2 = s.match(/^([ABC][123])(?=$|[^0-9])/);
+    if (m2) return m2[1][0] + '-' + m2[1][1];
+    return '其他';
   }
 
   function getItemWeight(itemName) {
@@ -547,8 +712,41 @@
     return 'plan-A';
   }
 
+  // 解析備註中的 [勻支:目標子計畫] 或 [勻支:目標子計畫|實際支用項目]
+  function parseTransferTag(remark) {
+    const text = String(remark || '');
+    const m = text.match(/[\[【]\s*勻支\s*[:：]\s*([^\]】]+?)\s*[\]】]/);
+    if (!m) return null;
+    const inner = m[1].trim();
+    const parts = inner.split('|').map(s => s.trim()).filter(Boolean);
+    if (!parts.length) return null;
+    return {
+      rawTag: m[0],
+      targetSubproject: parts[0],
+      targetItem: parts[1] ? canonicalMatrixItemName(parts[1]) : ''
+    };
+  }
+
+  function stripTransferTag(remark) {
+    return String(remark || '').replace(/[\[【]\s*勻支\s*[:：][^\]】]+?[\]】]/g, '').trim();
+  }
+
+  function resolveTargetSubprojectKey(targetCode, availableKeys) {
+    const cleanTarget = String(targetCode || '').trim();
+    if (!cleanTarget) return '';
+    // 1. 完全相符
+    if (availableKeys.includes(cleanTarget)) return cleanTarget;
+    // 2. 前綴相符（例如目標寫 C-3，對應到 'C-3 校務精進與學校特色發展...'；或寫 A-1-06 對應到 'A-1-06 中醫學概論'）
+    const upperTarget = cleanTarget.toUpperCase();
+    const prefixMatch = availableKeys.find(k => {
+      const kUpper = k.toUpperCase();
+      return kUpper === upperTarget || kUpper.startsWith(upperTarget + ' ') || kUpper.startsWith(upperTarget + '-');
+    });
+    return prefixMatch || cleanTarget;
+  }
+
   function parseActivityFromRow(item) {
-    const remark = (item['備註'] || '').trim();
+    const remark = stripTransferTag((item['備註'] || '').trim());
     const fallbackName = (item['活動名稱'] || '未命名活動').trim();
 
     if (!remark) {
@@ -609,10 +807,24 @@
       activeTab = this.dataset.tab;
 
       const isSub = activeTab === 'subproject';
-      document.getElementById('searchLabel').textContent = isSub ? '搜尋子計畫/活動：' : '搜尋經費項目/子計畫/活動：';
-      document.getElementById('searchInput').placeholder = isSub ? '例如：國文科 或 A-1-06' : '例如：鐘點費 或 國內旅費';
-      document.getElementById('hideEmptyLabel').textContent = isSub ? '隱藏全部未動支子計畫' : '隱藏全部未動支項目';
+      const isMatrix = activeTab === 'matrix';
+
+      document.getElementById('searchLabel').textContent = isMatrix
+        ? '搜尋經費項目：'
+        : (isSub ? '搜尋子計畫/活動：' : '搜尋經費項目/子計畫/活動：');
+      document.getElementById('searchInput').placeholder = isMatrix
+        ? '例如：鐘點費 或 膳宿費'
+        : (isSub ? '例如：國文科 或 A-1-06' : '例如：鐘點費 或 國內旅費');
+
+      document.getElementById('onlyExecutedGroup').style.display = isMatrix ? 'none' : 'flex';
+      document.getElementById('onlyUnexecutedGroup').style.display = isMatrix ? 'none' : 'flex';
+      document.getElementById('hideEmptyGroup').style.display = isMatrix ? 'none' : 'flex';
       document.getElementById('activityBoxToggleGroup').style.display = isSub ? 'flex' : 'none';
+      document.getElementById('expandCollapseGroup').style.display = isMatrix ? 'none' : 'flex';
+
+      if (!isMatrix) {
+        document.getElementById('hideEmptyLabel').textContent = isSub ? '隱藏全部未動支子計畫' : '隱藏全部未動支項目';
+      }
 
       render();
     });
@@ -640,6 +852,383 @@
     });
   });
 
+  // =========================================================================
+  // 渲染第3分頁：預算分析交叉統計表（項目 × A-1～C-3，含動態合併儲存格與勻支雙軌切換）
+  // =========================================================================
+  function renderMatrixTab(filtered, period, keyword, container) {
+    const itemSet = new Set(ITEM_ORDER);
+    const matrix = {}; // matrix[itemName][subGroup] = { budget, confirmedUsed }
+
+    function ensureCell(itemName, sg) {
+      if (!matrix[itemName]) matrix[itemName] = {};
+      if (!matrix[itemName][sg]) {
+        matrix[itemName][sg] = { budget: 0, confirmedUsed: 0 };
+      }
+      return matrix[itemName][sg];
+    }
+
+    ITEM_ORDER.forEach(it => {
+      SUB_GROUPS.forEach(sg => ensureCell(it, sg));
+    });
+
+    filtered.forEach(r => {
+      const origItemName = canonicalMatrixItemName(r['項目']);
+      const origSg = extractSubGroup(r['子計畫代碼'] || r['科別']);
+      const transfer = parseTransferTag(r['備註']);
+
+      // 核定預算永遠歸屬於原核定科目與原子計畫
+      itemSet.add(origItemName);
+      const origCell = ensureCell(origItemName, origSg);
+      const total = parseNum(r['總價']);
+      const used = parseNum(r['使用經費']);
+      const status = (r['執行狀況'] || '未開始').trim();
+      const isConfirmed = status.includes('完成');
+
+      origCell.budget = Math.round((origCell.budget + total) * 1000) / 1000;
+
+      if (isConfirmed) {
+        const doneAmt = used > 0 ? used : total;
+        if (matrixPerspective === 'operational' && transfer) {
+          // 業務帳視角：已使用金額計入實際勻支目標子計畫與目標科目
+          const effItemName = transfer.targetItem || origItemName;
+          const effSg = extractSubGroup(transfer.targetSubproject) !== '其他'
+            ? extractSubGroup(transfer.targetSubproject)
+            : origSg;
+          itemSet.add(effItemName);
+          const effCell = ensureCell(effItemName, effSg);
+          effCell.confirmedUsed = Math.round((effCell.confirmedUsed + doneAmt) * 1000) / 1000;
+        } else {
+          // 會計帳視角：計入原核定科目與原子計畫
+          origCell.confirmedUsed = Math.round((origCell.confirmedUsed + doneAmt) * 1000) / 1000;
+        }
+      }
+    });
+
+    const sortedItems = Array.from(itemSet)
+      .filter(it => !keyword || it.toLowerCase().includes(keyword))
+      .sort((a, b) => {
+        const wDiff = getItemWeight(a) - getItemWeight(b);
+        if (wDiff !== 0) return wDiff;
+        return a.localeCompare(b, 'zh-TW');
+      });
+
+    // 2. 檢核第1期「僅列大計畫總額（未細分至A-1/A-2）」的上限超支狀態
+    const groupCapAlerts = [];
+    const groupOverMap = {}; // groupOverMap[itemName + '|' + planLetter] = { cap, usedSum, budgetSum, overAmt }
+
+    if (period === '1') {
+      Object.keys(PERIOD1_GROUP_CAPS).forEach(itemName => {
+        const caps = PERIOD1_GROUP_CAPS[itemName];
+        ['A', 'B', 'C'].forEach(planLetter => {
+          if (caps[planLetter] !== undefined) {
+            const capVal = caps[planLetter];
+            const matchingSGs = SUB_GROUPS.filter(sg => sg.startsWith(planLetter + '-') && sg !== 'A-3');
+            let usedSum = 0;
+            let budgetSum = 0;
+            matchingSGs.forEach(sg => {
+              const c = (matrix[itemName] && matrix[itemName][sg]) ? matrix[itemName][sg] : { budget: 0, confirmedUsed: 0, allUsed: 0 };
+              usedSum += c.confirmedUsed;
+              budgetSum += c.budget;
+            });
+            usedSum = Math.round(usedSum * 1000) / 1000;
+            budgetSum = Math.round(budgetSum * 1000) / 1000;
+            const isOver = usedSum > capVal + 0.0001;
+            const overAmt = Math.round((usedSum - capVal) * 1000) / 1000;
+            groupOverMap[itemName + '|' + planLetter] = {
+              cap: capVal,
+              usedSum: usedSum,
+              budgetSum: budgetSum,
+              isOver: isOver,
+              overAmt: overAmt
+            };
+            if (isOver) {
+              groupCapAlerts.push('<strong>' + itemName + '（' + planLetter + '計畫合計）</strong>：核定上限 ' + fmt(capVal) + ' 千元，目前已累計使用 <strong>' + fmt(usedSum) + ' 千元</strong>（超出 ' + fmt(overAmt) + ' 千元）');
+            }
+          }
+        });
+      });
+    }
+
+    // 3. 建立外框與切換工具列
+    const wrapper = document.createElement('div');
+    wrapper.className = 'matrix-wrapper';
+
+    const capAlertHtml = groupCapAlerts.length > 0
+      ? '<div class="cap-banner">🚨 <strong>大計畫合併上限超支警示（第1期核定表未細分至A-1/A-2之科目）：</strong><br>' + groupCapAlerts.join('<br>') + '</div>'
+      : '';
+
+    wrapper.innerHTML =
+      '<div class="matrix-toolbar">' +
+        '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">' +
+          '<div class="mode-switch-group">' +
+            '<button type="button" class="mode-btn ' + (matrixMode === 'compare' ? 'active' : '') + '" data-mode="compare">📊 已用 / 預算（執行率%）</button>' +
+            '<button type="button" class="mode-btn ' + (matrixMode === 'remain' ? 'active' : '') + '" data-mode="remain">💰 剩餘可用餘額</button>' +
+            '<button type="button" class="mode-btn ' + (matrixMode === 'budget' ? 'active' : '') + '" data-mode="budget">📋 核定預算分布</button>' +
+            '<button type="button" class="mode-btn ' + (matrixMode === 'used' ? 'active' : '') + '" data-mode="used">🧾 已使用經費</button>' +
+          '</div>' +
+          '<div class="mode-switch-group" style="background:#dbeafe;">' +
+            '<button type="button" class="mode-btn persp-btn ' + (matrixPerspective === 'operational' ? 'active' : '') + '" data-persp="operational" title="勻支經費計入實際接收與支用之子計畫/科目">🔄 業務帳（含勻支流向）</button>' +
+            '<button type="button" class="mode-btn persp-btn ' + (matrixPerspective === 'accounting' ? 'active' : '') + '" data-persp="accounting" title="勻支經費維持計入原核定編列之子計畫/科目">📑 會計帳（原核定歸屬）</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="matrix-legend">' +
+          '<span style="font-weight:600; color:#1e293b;">📌 僅計入「完成」項目</span>' +
+          '<span><i class="legend-dot" style="background:#16a34a;"></i>已完成 (100%)</span>' +
+          '<span><i class="legend-dot" style="background:#dc2626;"></i>超支 (&gt;100%)</span>' +
+          '<span><i class="legend-dot" style="background:#d97706;"></i>接近上限 (85%~99%)</span>' +
+          '<span><i class="legend-dot" style="background:#2563eb;"></i>正常執行 (&lt;85%)</span>' +
+        '</div>' +
+      '</div>' +
+      capAlertHtml +
+      '<div class="matrix-scroll">' +
+        '<table class="matrix-table" id="budgetMatrixTable"></table>' +
+      '</div>' +
+      '<div class="matrix-footnote">' +
+        '💡 <strong>統計、合併儲存格與勻支說明：</strong><br>' +
+        '1. <strong>同計畫合併儲存格顯示</strong>：第 1 期核定表中僅列大計畫總額、未細分至子計畫的科目（<strong>雜支、物品、資料蒐集、國內旅費、印刷費[A]</strong>），已自動將同計畫欄位（如 <code>A-1 + A-2</code>、<code>B-1～B-3</code>、<code>C-1～C-3</code>）合併為單一儲存格，並附上各細項花費小字。<br>' +
+        '2. <strong>勻支雙軌切換</strong>：在總表備註加上 <code>[勻支:C-3]</code> 或 <code>[勻支:B-2|講座授課鐘點費(外聘)]</code> 後，切換<strong>「🔄 業務帳」</strong>可查看勻支後的實際支用分布；切換<strong>「📑 會計帳」</strong>則維持原核定科目控管。<br>' +
+        '3. <strong>僅計入「完成」項目與綠色標籤</strong>：本表僅統計「完成」項目；達成核定預算（100%）時自動顯示綠色 <span class="done-tag" style="margin:0;">✓ 已完成</span> 標籤；<code>A-3</code> 僅關聯「學生獎助學金」。' +
+      '</div>';
+
+    // 綁定切換按鈕事件
+    wrapper.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        matrixMode = this.dataset.mode;
+        render();
+      });
+    });
+    wrapper.querySelectorAll('.persp-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        matrixPerspective = this.dataset.persp;
+        render();
+      });
+    });
+
+
+    // 4. 繪製表格內容
+    const table = wrapper.querySelector('#budgetMatrixTable');
+    const colTotals = {};
+    SUB_GROUPS.forEach(sg => {
+      colTotals[sg] = { budget: 0, used: 0 };
+    });
+    let grandBudget = 0;
+    let grandUsed = 0;
+
+    let theadHtml = '<thead><tr>' +
+      '<th class="col-item">經費項目（單位：千元）</th>' +
+      '<th class="plan-a-hdr">A-1</th>' +
+      '<th class="plan-a-hdr">A-2</th>' +
+      '<th class="plan-a-hdr">A-3</th>' +
+      '<th class="plan-b-hdr">B-1</th>' +
+      '<th class="plan-b-hdr">B-2</th>' +
+      '<th class="plan-b-hdr">B-3</th>' +
+      '<th class="plan-c-hdr">C-1</th>' +
+      '<th class="plan-c-hdr">C-2</th>' +
+      '<th class="plan-c-hdr">C-3</th>' +
+      '<th class="col-total-hdr">項目合計</th>' +
+      '</tr></thead>';
+
+    let tbodyHtml = '<tbody>';
+
+    // 定義每個列在該期數下要合併的欄位群組
+    function getRowSegments(itemName, period) {
+      const caps = (period === '1' && PERIOD1_GROUP_CAPS[itemName]) ? PERIOD1_GROUP_CAPS[itemName] : {};
+      const segs = [];
+      // A 計畫區段 (A-1, A-2)
+      if (caps.A !== undefined) {
+        segs.push({ sgs: ['A-1', 'A-2'], colspan: 2, isMerged: true, planLetter: 'A', cap: caps.A });
+      } else {
+        segs.push({ sgs: ['A-1'], colspan: 1, isMerged: false });
+        segs.push({ sgs: ['A-2'], colspan: 1, isMerged: false });
+      }
+      // A-3 獨立欄位
+      segs.push({ sgs: ['A-3'], colspan: 1, isMerged: false });
+      // B 計畫區段 (B-1, B-2, B-3)
+      if (caps.B !== undefined) {
+        segs.push({ sgs: ['B-1', 'B-2', 'B-3'], colspan: 3, isMerged: true, planLetter: 'B', cap: caps.B });
+      } else {
+        segs.push({ sgs: ['B-1'], colspan: 1, isMerged: false });
+        segs.push({ sgs: ['B-2'], colspan: 1, isMerged: false });
+        segs.push({ sgs: ['B-3'], colspan: 1, isMerged: false });
+      }
+      // C 計畫區段 (C-1, C-2, C-3)
+      if (caps.C !== undefined) {
+        segs.push({ sgs: ['C-1', 'C-2', 'C-3'], colspan: 3, isMerged: true, planLetter: 'C', cap: caps.C });
+      } else {
+        segs.push({ sgs: ['C-1'], colspan: 1, isMerged: false });
+        segs.push({ sgs: ['C-2'], colspan: 1, isMerged: false });
+        segs.push({ sgs: ['C-3'], colspan: 1, isMerged: false });
+      }
+      return segs;
+    }
+
+    sortedItems.forEach(itemName => {
+      let rowBudget = 0;
+      let rowUsed = 0;
+      const hasGroupCap = (period === '1' && PERIOD1_GROUP_CAPS[itemName]);
+
+      let cellsHtml = '<td class="cell-item">' + itemName +
+        (hasGroupCap ? '<span class="group-cap-note">※ 大計畫合併計算上限</span>' : '') +
+        '</td>';
+
+      const segments = getRowSegments(itemName, period);
+
+      segments.forEach(seg => {
+        // 先累加各欄位的 colTotals 與整列合計
+        let segBudgetSum = 0;
+        let segUsedSum = 0;
+        const breakdownParts = [];
+
+        seg.sgs.forEach(sg => {
+          const c = (matrix[itemName] && matrix[itemName][sg]) ? matrix[itemName][sg] : { budget: 0, confirmedUsed: 0 };
+          const bVal = (sg === 'A-3' && itemName !== '學生獎助學金') ? 0 : c.budget;
+          const uVal = (sg === 'A-3' && itemName !== '學生獎助學金') ? 0 : c.confirmedUsed;
+
+          segBudgetSum = Math.round((segBudgetSum + bVal) * 1000) / 1000;
+          segUsedSum = Math.round((segUsedSum + uVal) * 1000) / 1000;
+          rowBudget = Math.round((rowBudget + bVal) * 1000) / 1000;
+          rowUsed = Math.round((rowUsed + uVal) * 1000) / 1000;
+          colTotals[sg].budget = Math.round((colTotals[sg].budget + bVal) * 1000) / 1000;
+          colTotals[sg].used = Math.round((colTotals[sg].used + uVal) * 1000) / 1000;
+
+          if (seg.isMerged && (bVal > 0 || uVal > 0)) {
+            breakdownParts.push(sg + ':' + fmt(uVal));
+          }
+        });
+
+        const colspanAttr = seg.colspan > 1 ? ' colspan="' + seg.colspan + '"' : '';
+
+        // A-3 僅與「學生獎助學金」有關聯
+        if (!seg.isMerged && seg.sgs[0] === 'A-3' && itemName !== '學生獎助學金') {
+          cellsHtml += '<td class="cell-zero">—</td>';
+          return;
+        }
+
+        // 合併儲存格優先採用核定表的大計畫上限；若總表編列總和與核定上限一致則兩者相同
+        const effectiveCap = seg.isMerged ? seg.cap : segBudgetSum;
+        const u = segUsedSum;
+        const b = effectiveCap;
+        const rem = Math.round((b - u) * 1000) / 1000;
+
+        if (b === 0 && u === 0) {
+          cellsHtml += '<td class="cell-zero"' + colspanAttr + '>—</td>';
+          return;
+        }
+
+        const pct = b > 0 ? (u / b * 100) : (u > 0 ? 999 : 0);
+        const isOver = (b > 0 && u > b + 0.0001) || (b === 0 && u > 0);
+        const isDone = !isOver && b > 0 && Math.abs(u - b) <= 0.0001;
+        const isWarn = !isOver && !isDone && b > 0 && pct >= 85;
+        const overAmt = Math.round((u - b) * 1000) / 1000;
+        const overText = isOver
+          ? (seg.isMerged ? '⚠️ ' + seg.planLetter + '合計超支 +' + fmt(overAmt) : '⚠️ 超支 +' + fmt(overAmt))
+          : '';
+
+        const cellCls = isOver ? 'cell-over' : (isDone ? 'cell-done' : (isWarn ? 'cell-warn' : 'cell-normal'));
+        const alignStyle = seg.isMerged ? ' style="text-align:center;"' : '';
+        const barWidth = Math.min(100, Math.max(0, pct));
+        const statusBadgeHtml = isOver
+          ? '<div class="over-tag">' + overText + '</div>'
+          : (isDone
+              ? '<div class="done-tag">✓ 已完成</div>'
+              : (isWarn ? '<div class="warn-tag">即將額滿</div>' : ''));
+        const breakdownHtml = (seg.isMerged && breakdownParts.length > 0)
+          ? '<div class="merged-breakdown">' + breakdownParts.join(' ｜ ') + '</div>'
+          : '';
+
+        if (matrixMode === 'budget') {
+          cellsHtml += '<td class="' + cellCls + '"' + colspanAttr + alignStyle + '><div class="m-main">' + fmt(b) + '</div></td>';
+        } else if (matrixMode === 'used') {
+          const usedColor = isOver ? '#dc2626' : (isDone ? '#16a34a' : (u > 0 ? '#d97706' : '#94a3b8'));
+          cellsHtml += '<td class="' + cellCls + '"' + colspanAttr + alignStyle + '>' +
+            '<div class="m-main" style="color:' + usedColor + ';">' + fmt(u) + '</div>' +
+            breakdownHtml +
+            statusBadgeHtml + '</td>';
+        } else if (matrixMode === 'remain') {
+          const remColor = rem < 0 ? '#dc2626' : (rem > 0 ? '#16a34a' : '#94a3b8');
+          cellsHtml += '<td class="' + cellCls + '"' + colspanAttr + alignStyle + '>' +
+            '<div class="m-main" style="color:' + remColor + ';">' + (rem > 0 ? '+' : '') + fmt(rem) + '</div>' +
+            '<div class="m-sub">' + (seg.isMerged ? seg.planLetter + '核定上限 ' : '預算 ') + fmt(b) + '</div>' +
+            breakdownHtml +
+            statusBadgeHtml +
+            '</td>';
+        } else {
+          // compare 模式：已用 / 預算 + 執行率%
+          const pctLabel = b > 0 ? pct.toFixed(0) + '%' : (u > 0 ? '無預算' : '0%');
+          const subLabel = seg.isMerged
+            ? '<div class="m-sub" style="color:#6d28d9; font-weight:600;">' + seg.planLetter + '計畫合併上限 · ' + pctLabel + '</div>'
+            : '<div class="m-sub">' + pctLabel + '</div>';
+          const numColor = isOver ? '#dc2626' : (isDone ? '#16a34a' : (u > 0 ? '#d97706' : '#64748b'));
+
+          cellsHtml += '<td class="' + cellCls + '"' + colspanAttr + alignStyle + '>' +
+            '<div class="m-main"><span style="color:' + numColor + ';">' + fmt(u) + '</span> <span style="color:#94a3b8; font-weight:400;">/ ' + fmt(b) + '</span></div>' +
+            subLabel +
+            '<div class="m-bar-wrap"><div class="m-bar" style="width:' + barWidth + '%"></div></div>' +
+            breakdownHtml +
+            statusBadgeHtml +
+            '</td>';
+        }
+      });
+
+      // 最右側「項目合計」欄
+      grandBudget = Math.round((grandBudget + rowBudget) * 1000) / 1000;
+      grandUsed = Math.round((grandUsed + rowUsed) * 1000) / 1000;
+      const rowRem = Math.round((rowBudget - rowUsed) * 1000) / 1000;
+      const rowPct = rowBudget > 0 ? (rowUsed / rowBudget * 100) : 0;
+      const rowOver = rowBudget > 0 && rowUsed > rowBudget + 0.0001;
+
+      if (matrixMode === 'budget') {
+        cellsHtml += '<td class="cell-total"><div class="m-main">' + fmt(rowBudget) + '</div></td>';
+      } else if (matrixMode === 'used') {
+        cellsHtml += '<td class="cell-total"><div class="m-main" style="color:#d97706;">' + fmt(rowUsed) + '</div></td>';
+      } else if (matrixMode === 'remain') {
+        cellsHtml += '<td class="cell-total"><div class="m-main" style="color:' + (rowRem < 0 ? '#dc2626' : '#16a34a') + ';">' + fmt(rowRem) + '</div><div class="m-sub">預算 ' + fmt(rowBudget) + '</div></td>';
+      } else {
+        cellsHtml += '<td class="cell-total">' +
+          '<div class="m-main"><span style="color:' + (rowOver ? '#dc2626' : '#d97706') + ';">' + fmt(rowUsed) + '</span> / ' + fmt(rowBudget) + '</div>' +
+          '<div class="m-sub">執行率 ' + rowPct.toFixed(1) + '%</div>' +
+          '</td>';
+      }
+
+      tbodyHtml += '<tr>' + cellsHtml + '</tr>';
+    });
+
+    // 最下方「子計畫總計」列
+    let footerHtml = '<tr class="row-grand-total"><td class="cell-item">子計畫經費總計</td>';
+    SUB_GROUPS.forEach(sg => {
+      const cb = colTotals[sg].budget;
+      const cu = colTotals[sg].used;
+      const crem = Math.round((cb - cu) * 1000) / 1000;
+      const cpct = cb > 0 ? (cu / cb * 100) : 0;
+
+      if (matrixMode === 'budget') {
+        footerHtml += '<td><div class="m-main">' + fmt(cb) + '</div></td>';
+      } else if (matrixMode === 'used') {
+        footerHtml += '<td><div class="m-main" style="color:#fbbf24;">' + fmt(cu) + '</div></td>';
+      } else if (matrixMode === 'remain') {
+        footerHtml += '<td><div class="m-main" style="color:#4ade80;">' + fmt(crem) + '</div><div class="m-sub">預算 ' + fmt(cb) + '</div></td>';
+      } else {
+        footerHtml += '<td><div class="m-main"><span style="color:#fbbf24;">' + fmt(cu) + '</span> / ' + fmt(cb) + '</div><div class="m-sub">' + cpct.toFixed(1) + '%</div></td>';
+      }
+    });
+
+    const grandRem = Math.round((grandBudget - grandUsed) * 1000) / 1000;
+    const grandPct = grandBudget > 0 ? (grandUsed / grandBudget * 100) : 0;
+    if (matrixMode === 'budget') {
+      footerHtml += '<td class="cell-total" style="background:#0f172a !important;"><div class="m-main">' + fmt(grandBudget) + '</div></td>';
+    } else if (matrixMode === 'used') {
+      footerHtml += '<td class="cell-total" style="background:#0f172a !important;"><div class="m-main" style="color:#fbbf24;">' + fmt(grandUsed) + '</div></td>';
+    } else if (matrixMode === 'remain') {
+      footerHtml += '<td class="cell-total" style="background:#0f172a !important;"><div class="m-main" style="color:#4ade80;">' + fmt(grandRem) + '</div><div class="m-sub">預算 ' + fmt(grandBudget) + '</div></td>';
+    } else {
+      footerHtml += '<td class="cell-total" style="background:#0f172a !important;"><div class="m-main"><span style="color:#fbbf24;">' + fmt(grandUsed) + '</span> / ' + fmt(grandBudget) + '</div><div class="m-sub">' + grandPct.toFixed(1) + '%</div></td>';
+    }
+    footerHtml += '</tr></tbody>';
+
+    table.innerHTML = theadHtml + tbodyHtml + footerHtml;
+    container.appendChild(wrapper);
+  }
+
   function render() {
     if (!rawRows.length) return;
     const period = document.getElementById('periodSelect').value;
@@ -657,10 +1246,21 @@
     let unexecutedCount = 0;
     const groups = {};
 
+    // 預先收集所有現有的子計畫完整名稱清單，方便 [勻支:C-3] 自動對應到 'C-3 校務精進...'
+    const allSubprojectKeys = Array.from(new Set(
+      filtered.map(r => (r['子計畫代碼'] || r['科別'] || '未分類').trim()).filter(Boolean)
+    ));
+
+    // 暫存勻支轉入的活動列（依目標子計畫 key 歸類）
+    const inboundTransferRows = {};
+
     filtered.forEach(r => {
-      const key = activeTab === 'subproject'
-        ? (r['子計畫代碼'] || r['科別'] || '未分類').trim()
-        : (r['項目'] || '未分類項目').trim();
+      const origSpKey = (r['子計畫代碼'] || r['科別'] || '未分類').trim();
+      const origItemKey = (r['項目'] || '未分類項目').trim();
+      const transfer = parseTransferTag(r['備註']);
+      const resolvedTargetSpKey = transfer ? resolveTargetSubprojectKey(transfer.targetSubproject, allSubprojectKeys) : '';
+
+      const key = activeTab === 'subproject' ? origSpKey : origItemKey;
 
       const total = parseNum(r['總價']);
       const used = parseNum(r['使用經費']);
@@ -668,10 +1268,13 @@
       const isExecuted = status !== '未開始' || used > 0;
       const isConfirmed = status.includes('完成');
 
+      // 判斷實際支用科目是否涉及二代健保（例如由國內旅費勻支給外聘鐘點費時，也需計入 2.11%）
+      const effectiveItemForNhi = (transfer && transfer.targetItem) ? transfer.targetItem : r['項目'];
+
       baseTotal += total;
       if (isConfirmed) {
         confirmedBaseUsed += used;
-        if (used > 0 && isNhiSubjectItem(r['項目'])) {
+        if (used > 0 && isNhiSubjectItem(effectiveItemForNhi)) {
           usedNhiFee += Math.round(used * 1000 * 0.0211) / 1000;
         }
       } else if (!isExecuted) {
@@ -685,7 +1288,27 @@
         groups[key].unexecCount++;
         groups[key].unexecBudget += total;
       }
-      groups[key].items.push({ ...r, _total: total, _used: used, _isExecuted: isExecuted, _isConfirmed: isConfirmed });
+
+      const rowObj = {
+        ...r,
+        _total: total,
+        _used: used,
+        _isExecuted: isExecuted,
+        _isConfirmed: isConfirmed,
+        _transfer: transfer,
+        _origSpKey: origSpKey,
+        _resolvedTargetSpKey: resolvedTargetSpKey
+      };
+      groups[key].items.push(rowObj);
+
+      // 若為子計畫分頁且有勻支目標，登記至目標子計畫的轉入清單，讓目標子計畫的活動卡片區顯示此活動
+      if (activeTab === 'subproject' && transfer && resolvedTargetSpKey) {
+        if (!groups[resolvedTargetSpKey]) {
+          groups[resolvedTargetSpKey] = { key: resolvedTargetSpKey, total: 0, used: 0, unexecCount: 0, unexecBudget: 0, items: [] };
+        }
+        if (!inboundTransferRows[resolvedTargetSpKey]) inboundTransferRows[resolvedTargetSpKey] = [];
+        inboundTransferRows[resolvedTargetSpKey].push(rowObj);
+      }
     });
 
     usedNhiFee = Math.round(usedNhiFee * 1000) / 1000;
@@ -705,6 +1328,12 @@
 
     const container = document.getElementById('projectsContainer');
     container.innerHTML = '';
+
+    // 若目前位於第3分頁「預算分析」，呼叫交叉矩陣渲染函式
+    if (activeTab === 'matrix') {
+      renderMatrixTab(filtered, period, keyword, container);
+      return;
+    }
 
     const isSubTab = activeTab === 'subproject';
 
@@ -745,11 +1374,17 @@
 
       const activityMap = {};
       if (isSubTab) {
-        g.items.filter(it => it._isExecuted).forEach(it => {
+        // 本子計畫自身執行的項目（排除已勻支出給其他子計畫的項目）
+        const ownExecutedItems = g.items.filter(it => it._isExecuted && (!it._transfer || it._resolvedTargetSpKey === g.key));
+        // 其他子計畫勻支進來的已執行項目
+        const transferredInItems = (inboundTransferRows[g.key] || []).filter(it => it._isExecuted && it._origSpKey !== g.key);
+
+        [...ownExecutedItems, ...transferredInItems].forEach(it => {
+          const isInbound = it._transfer && it._origSpKey !== g.key;
           const act = parseActivityFromRow(it);
           if (!activityMap[act.key]) {
             activityMap[act.key] = {
-              subproject: it['子計畫代碼'] || g.key,
+              subproject: g.key,
               date: act.date,
               isSign: act.isSign,
               title: act.title,
@@ -764,22 +1399,29 @@
           }
           activityMap[act.key].budgetSum += it._total;
           activityMap[act.key].usedSum += it._used;
-          if (isLectureItem(it['項目'])) activityMap[act.key].hasLecture = true;
-          const remarkText = (it['備註'] || '').trim();
+          const effectiveItem = (it._transfer && it._transfer.targetItem) ? it._transfer.targetItem : (it['項目'] || '');
+          if (isLectureItem(effectiveItem)) activityMap[act.key].hasLecture = true;
+          const remarkText = stripTransferTag((it['備註'] || '').trim());
           if (remarkText) {
             activityMap[act.key].hasRemark = true;
             activityMap[act.key].candidateTexts.push(act.title, remarkText);
           }
 
-          const baseExpense = it['項目'] || it['活動名稱'] || '經費項目';
+          const baseExpense = effectiveItem || it['活動名稱'] || '經費項目';
           const displayExpense = (act.subItem && !baseExpense.includes(act.subItem))
             ? baseExpense + '（' + act.subItem + '）'
             : baseExpense;
 
+          const fromSpShort = it._origSpKey.split(/\s+/)[0];
+          const transferLabel = isInbound
+            ? '📥 由 ' + fromSpShort + ' 勻支' + (it._transfer.targetItem ? '（原列：' + it['項目'] + '）' : '')
+            : '';
+
           activityMap[act.key].expenses.push({
-            rawItem: it['項目'] || '',
+            rawItem: effectiveItem,
             expenseName: displayExpense,
             detailNote: act.detailNote,
+            transferLabel: transferLabel,
             status: it['執行狀況'] || '',
             budget: it._total,
             used: it._used
@@ -827,8 +1469,9 @@
           const exHtml = act.expenses.map(ex => {
             const isDone = ex.status.includes('完成');
             const pillCls = getExpensePillClass(ex.status);
+            const tBadge = ex.transferLabel ? '<span class="transfer-badge in">' + ex.transferLabel + '</span>' : '';
             return '<div class="expense-tag ' + (isDone ? 'is-done' : '') + '">' +
-              '<strong>' + ex.expenseName + '</strong>（<span class="expense-status-pill ' + pillCls + '">' + (isDone ? '✓ ' + ex.status : ex.status) + '</span>｜預算 ' + fmt(ex.budget) +
+              '<strong>' + ex.expenseName + '</strong>' + tBadge + '（<span class="expense-status-pill ' + pillCls + '">' + (isDone ? '✓ ' + ex.status : ex.status) + '</span>｜預算 ' + fmt(ex.budget) +
               (ex.used > 0 ? ' / <span class="amt">已用 ' + fmt(ex.used) + '</span>' : '') + '）' +
               (ex.detailNote ? '<span class="expense-subnote">↳ ' + ex.detailNote + '</span>' : '') +
               '</div>';
@@ -861,15 +1504,19 @@
           const isUnexec = !it._isExecuted;
           const secondCol = isSubTab ? '<strong>' + (it['活動名稱'] || '-') + '</strong>' : '<strong>' + (it['子計畫代碼'] || '-') + '</strong>';
           const thirdCol = isSubTab ? (it['項目'] || '-') : (it['活動名稱'] || '-');
+          const outBadge = it._transfer
+            ? '<span class="transfer-badge out">📤 勻支出 ➔ ' + it._transfer.targetSubproject + (it._transfer.targetItem ? '（' + it._transfer.targetItem + '）' : '') + '</span>'
+            : '';
+          const cleanRemark = stripTransferTag(it['備註']);
           return '<tr class="' + (isUnexec ? 'row-unexecuted' : '') + '">' +
             '<td><span class="badge ' + getBadgeClass(it['執行狀況']) + '">' + (it['執行狀況'] || '未開始') + '</span></td>' +
-            '<td class="' + (isUnexec ? 'unexec-text' : '') + '">' + secondCol + '</td>' +
+            '<td class="' + (isUnexec ? 'unexec-text' : '') + '">' + secondCol + outBadge + '</td>' +
             '<td class="' + (isUnexec ? 'unexec-text' : '') + '">' + thirdCol + '</td>' +
             '<td class="num ' + (isUnexec ? 'unexec-text' : '') + '">' + fmt(it._total) + '</td>' +
             '<td class="num" style="font-weight:600; color:' + (it._used > 0 ? '#d97706' : (isUnexec ? '#dc2626' : '#64748b')) + ';">' + fmt(it._used) + '</td>' +
             '<td style="color:' + (isUnexec ? '#991b1b' : '#475569') + '; font-size:0.83rem;">' +
               (it['說明用途'] ? '<div>' + it['說明用途'] + '</div>' : '') +
-              (it['備註'] ? '<div style="color:' + (isUnexec ? '#dc2626' : '#7c3aed') + ';">備註：' + it['備註'] + '</div>' : '') +
+              (cleanRemark ? '<div style="color:' + (isUnexec ? '#dc2626' : '#7c3aed') + ';">備註：' + cleanRemark + '</div>' : '') +
             '</td></tr>';
         }).join('');
         tableHtml = '<table><thead>' + tableHeaderHtml + '</thead><tbody>' + rowsHtml + '</tbody></table>';
