@@ -713,12 +713,16 @@
     return dates;
   }
 
-  function matchActivityLinks(subprojectCode, candidateTexts) {
+  function matchActivityLinks(subprojectCode, candidateTexts, targetPeriod) {
     const sp = String(subprojectCode || '').trim();
     if (!sp || !activityLinkRecords.length) return null;
 
     const spPrefix = sp.split(/\s+/)[0];
     const sameSp = activityLinkRecords.filter(rec => {
+      // 若活動連結表有填寫「期數」，且目前未選「全部期數」，則同步依期數過濾（空白期數則相容保留）
+      if (targetPeriod && targetPeriod !== 'ALL' && rec.period && !matchPeriod(rec.period, targetPeriod)) {
+        return false;
+      }
       const rSp = (rec.subproject || '').trim();
       return rSp === sp || rSp.startsWith(spPrefix + ' ') || rSp === spPrefix;
     });
@@ -1666,11 +1670,15 @@
               key: act.key,
               budgetSum: 0,
               usedSum: 0,
+              rowPeriod: (it['期數'] || '').trim(),
               hasLecture: false,
               hasRemark: false,
               candidateTexts: [],
               expenses: []
             };
+          }
+          if (!activityMap[act.key].rowPeriod && it['期數']) {
+            activityMap[act.key].rowPeriod = String(it['期數']).trim();
           }
           activityMap[act.key].budgetSum += it._total;
           activityMap[act.key].usedSum += it._used;
@@ -1707,7 +1715,8 @@
       const activities = Object.values(activityMap)
         .map(act => {
           act.expenses.sort((a, b) => getItemWeight(a.rawItem) - getItemWeight(b.rawItem));
-          act.matchedLinks = act.hasRemark ? matchActivityLinks(act.subproject, act.candidateTexts) : null;
+          const effectivePeriod = act.rowPeriod || period;
+          act.matchedLinks = act.hasRemark ? matchActivityLinks(act.subproject, act.candidateTexts, effectivePeriod) : null;
           return act;
         })
         .sort((a, b) => a.key.localeCompare(b.key, 'zh-TW'));
@@ -1842,6 +1851,7 @@
     if (cols.includes('核章簽呈') || cols.includes('簽呈Word檔') || cols.includes('簽呈word檔') || cols.includes('成果報告')) {
       activityLinkRecords = rows.map(r => ({
         subproject: (r['子計畫代碼'] || '').trim(),
+        period: (r['期數'] || '').trim(),
         activity: (r['活動名稱'] || '').trim(),
         signUrl: (r['核章簽呈'] || '').trim(),
         wordUrl: (r['簽呈Word檔'] || r['簽呈word檔'] || '').trim(),
