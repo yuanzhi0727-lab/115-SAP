@@ -405,6 +405,241 @@
     .matrix-table td.cell-item:hover {
       z-index: 50;
     }
+
+    /* ================= 第4分頁：表單下載與核銷規範 專用樣式 ================= */
+    .guide-wrapper {
+      display: flex; flex-direction: column; gap: 22px; margin-bottom: 28px;
+    }
+    .guide-source-banner {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.86rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .guide-source-banner.is-cloud {
+      background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+    }
+    .guide-section {
+      background: var(--card); border-radius: 12px; border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); overflow: hidden;
+    }
+    .guide-section-header {
+      padding: 14px 20px; background: #1e293b; color: #ffffff;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .guide-section-title {
+      font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    }
+    .guide-section-body {
+      padding: 18px 20px;
+    }
+    /* 表單下載卡片格線 */
+    .form-download-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px;
+    }
+    .form-dl-card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb;
+      border-radius: 9px; padding: 13px 15px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 10px; transition: all 0.15s;
+    }
+    .form-dl-card:hover {
+      background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+    }
+    .form-dl-title {
+      font-weight: 700; font-size: 0.96rem; color: #0f172a;
+    }
+    .form-dl-desc {
+      font-size: 0.8rem; color: #475569; line-height: 1.45;
+    }
+    .form-dl-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
+    }
+    .form-dl-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #2563eb; color: #ffffff; text-decoration: none;
+      font-size: 0.8rem; font-weight: 600; padding: 5px 11px; border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .form-dl-btn:hover { background: #1d4ed8; }
+    .form-dl-btn.secondary {
+      background: #ffffff; color: #1d4ed8; border: 1px solid #93c5fd;
+    }
+    .form-dl-btn.secondary:hover { background: #dbeafe; }
+
+    /* 辦理流程四步驟卡片（橘、紫、綠、藍） */
+    .sop-steps-list {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .sop-step-card {
+      border-radius: 10px; padding: 14px 18px; border: 1px solid #e2e8f0;
+      line-height: 1.65; font-size: 0.9rem;
+    }
+    .sop-step-card.step-0 { background: #fff7ed; border-color: #fed7aa; border-left: 5px solid #f97316; }
+    .sop-step-card.step-1 { background: #faf5ff; border-color: #e9d5ff; border-left: 5px solid #9333ea; }
+    .sop-step-card.step-2 { background: #f0fdf4; border-color: #bbf7d0; border-left: 5px solid #16a34a; }
+    .sop-step-card.step-3 { background: #eff6ff; border-color: #bfdbfe; border-left: 5px solid #2563eb; }
+    .sop-step-title {
+      font-weight: 700; font-size: 0.98rem; color: #0f172a; margin-bottom: 4px;
+    }
+    .sop-step-content {
+      color: #334155; white-space: pre-line;
+    }
+    .sop-step-links {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+
+    /* 各項費用核銷細節摺疊清單 */
+    .rule-accordion-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .rule-acc-item {
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; overflow: hidden;
+    }
+    .rule-acc-header {
+      padding: 11px 15px; background: #f8fafc; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-weight: 700; font-size: 0.92rem; color: #0f172a; transition: background 0.15s;
+    }
+    .rule-acc-header:hover { background: #f1f5f9; }
+    .rule-acc-left {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .rule-acc-arrow {
+      display: inline-block; font-size: 0.75rem; color: #475569; transition: transform 0.2s;
+    }
+    .rule-acc-item.collapsed .rule-acc-arrow {
+      transform: rotate(-90deg);
+    }
+    .rule-acc-item.collapsed .rule-acc-body {
+      display: none;
+    }
+    .rule-acc-body {
+      padding: 12px 18px 14px 32px; border-top: 1px solid #e2e8f0;
+      font-size: 0.88rem; color: #334155; line-height: 1.65; white-space: pre-line;
+      background: #ffffff;
+    }
+    .rule-acc-links {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+
+    /* 互動式簽呈檢核勾選器樣式 */
+    .sign-checklist-box {
+      margin-top: 12px; padding: 14px 16px; background: #ffffff;
+      border: 1px solid #fdba74; border-radius: 9px;
+      box-shadow: 0 2px 6px rgba(249, 115, 22, 0.08);
+    }
+    .sign-checklist-prompt {
+      font-weight: 700; font-size: 0.94rem; color: #9a3412; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .sign-check-options {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .sign-check-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      background: #fff7ed; color: #7c2d12; border: 1.5px solid #fed7aa;
+      cursor: pointer; user-select: none; transition: all 0.15s;
+    }
+    .sign-check-pill:hover {
+      background: #ffedd5; border-color: #fb923c;
+    }
+    .sign-check-pill input[type="checkbox"] {
+      accent-color: #ea580c; width: 15px; height: 15px; cursor: pointer; margin: 0;
+    }
+    .sign-check-pill.checked {
+      background: #ea580c; color: #ffffff; border-color: #c2410c;
+      box-shadow: 0 2px 5px rgba(234, 88, 12, 0.25);
+    }
+    .sign-check-pill.checked input[type="checkbox"] {
+      accent-color: #ffffff;
+    }
+    .sign-dynamic-notes {
+      margin-top: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .sign-note-card {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+      border-radius: 7px; padding: 10px 14px; font-size: 0.87rem; line-height: 1.6;
+      animation: fadeInNote 0.18s ease-out;
+    }
+    .sign-note-card-title {
+      font-weight: 700; color: #92400e; margin-bottom: 4px; font-size: 0.91rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .sign-note-card ul {
+      margin: 4px 0 0 0; padding-left: 20px; color: #1e293b;
+    }
+    .sign-note-card li {
+      margin-bottom: 3px;
+    }
+    /* 方案 A：每張卡片頂部醒目核銷必備文件橫幅與膠囊標籤 */
+    .reimburse-docs-banner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      background: linear-gradient(90deg, #eff6ff 0%, #f0f9ff 100%);
+      border: 1px solid #93c5fd; border-left: 4px solid #2563eb;
+      border-radius: 6px; padding: 7px 11px; margin: 6px 0 8px 0;
+    }
+    .reimburse-docs-label {
+      font-weight: 800; font-size: 0.83rem; color: #1e40af;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .reimburse-doc-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #1d4ed8; color: #ffffff;
+      font-size: 0.79rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 999px; box-shadow: 0 1px 2px rgba(29, 78, 216, 0.25);
+    }
+    .reimburse-docs-none {
+      background: #f8fafc; border: 1px dashed #cbd5e1; color: #64748b;
+      border-radius: 6px; padding: 6px 11px; margin: 6px 0 8px 0;
+      font-size: 0.81rem; font-weight: 600;
+    }
+    /* 方案 B：最下方自動彙整「本次簽呈核銷文件總檢核表」（可打勾自檢） */
+    .master-reimburse-box {
+      margin-top: 12px; background: #f0fdf4; border: 1.5px solid #86efac;
+      border-left: 5px solid #16a34a; border-radius: 8px; padding: 12px 15px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.08);
+      animation: fadeInNote 0.18s ease-out;
+    }
+    .master-reimburse-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 9px;
+    }
+    .master-reimburse-title {
+      font-weight: 800; font-size: 0.93rem; color: #14532d;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .master-reimburse-sub {
+      font-size: 0.78rem; color: #166534; font-weight: 600;
+    }
+    .master-reimburse-list {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .master-doc-check {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ffffff; border: 1.5px solid #4ade80; color: #14532d;
+      padding: 6px 12px; border-radius: 7px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; user-select: none; transition: all 0.15s;
+    }
+    .master-doc-check:hover {
+      background: #dcfce7; border-color: #16a34a;
+    }
+    .master-doc-check input[type="checkbox"] {
+      accent-color: #16a34a; width: 15px; height: 15px; cursor: pointer; margin: 0;
+    }
+    .master-doc-check.done {
+      background: #16a34a; color: #ffffff; border-color: #15803d;
+      text-decoration: line-through; opacity: 0.9;
+    }
+    @keyframes fadeInNote {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .csv-schema-box {
+      margin-top: 12px; padding: 12px 15px; background: #f8fafc;
+      border: 1px dashed #94a3b8; border-radius: 8px; font-size: 0.82rem; color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -463,6 +698,7 @@
       <button type="button" class="tab-btn active" data-tab="subproject">📋 子計畫分頁</button>
       <button type="button" class="tab-btn" data-tab="item">💰 經費項目分頁</button>
       <button type="button" class="tab-btn" data-tab="matrix">📊 預算分析（項目×子計畫）</button>
+      <button type="button" class="tab-btn" data-tab="guidelines">📥 表單下載與核銷規範</button>
     </div>
 
     <div class="filter-bar" id="mainFilterBar">
@@ -510,8 +746,173 @@
 
   const CLOUD_CSV_URLS = {
     mainTable: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrwrfyhOfnbiWjqhXcmacVzEQ34MhJH_cHUwszNJ4mEFL_HpMdaMs1UT_xhY6jVvd20IO2ECmaKhTD/pub?gid=0&single=true&output=csv",
-    activityLinks: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrwrfyhOfnbiWjqhXcmacVzEQ34MhJH_cHUwszNJ4mEFL_HpMdaMs1UT_xhY6jVvd20IO2ECmaKhTD/pub?gid=1679803933&single=true&output=csv"
+    activityLinks: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrwrfyhOfnbiWjqhXcmacVzEQ34MhJH_cHUwszNJ4mEFL_HpMdaMs1UT_xhY6jVvd20IO2ECmaKhTD/pub?gid=1679803933&single=true&output=csv",
+    // 若您已在 Google 試算表新增第 3 個分頁「表單與規範」，請將發佈為 CSV 的網址貼在下方引號內即可自動覆蓋預設範本：
+    guidelines: ""
   };
+
+  // 預設內建範本（來自您提供的表單短網址、四步驟SOP與各項費用細節；一旦連上雲端第 3 個 CSV 網址即自動覆蓋）
+
+  // 互動式簽呈辦理項目檢核資料庫（勾選後動態展開核銷必備文件與注意事項）
+  const SIGN_CHECKLIST_ITEMS = [
+    {
+      id: 'lecture',
+      label: '🎙️ 講座／研習（講師鐘點費）',
+      title: '🎙️ 講座／研習（講師鐘點費・諮詢費・授課費）簽呈與核銷提醒',
+      reimburseDocs: ['📄 領據（含二代健保欄）', '📑 成果報告（含至少 2 張照片）'],
+      bullets: [
+        '<strong>外校教師／外聘講師必備</strong>：需檢附<strong>講師帳戶影本</strong>（匯款用），並確認使用<strong>新版領據（需包含二代健保補充保費欄位）</strong>且由講師親筆簽名或蓋章。',
+        '<strong>二代健保試算</strong>：單次給付達起扣點時需扣繳 2.11% 二代健保補充保費，編列概算表時請留意二代健保額度。',
+        '<strong>核銷結案文件</strong>：核銷時請檢附<strong>講師領據</strong>與<strong>成果報告（需附上至少 2 張清晰活動照片）</strong>。'
+      ],
+      links: [
+        { text: '下載鐘點費領據（新版）', url: 'https://reurl.cc/Omz6W9' },
+        { text: '下載成果報告空白', url: 'https://reurl.cc/kokpRK' }
+      ]
+    },
+    {
+      id: 'travel',
+      label: '🚄 交通費（國內旅費）',
+      title: '🚄 交通費（國內旅費）簽呈與核銷提醒',
+      reimburseDocs: ['📄 交通費領據'],
+      bullets: [
+        '<strong>寫簽呈時編列方式（二擇一）</strong>：',
+        '① <strong>搭乘大眾交通工具</strong>：查詢各類公車、台鐵／高鐵起訖票價核實編列。',
+        '② <strong>自行開車</strong>：從 Google 地圖拉最短距離（四捨五入取整數），依 <strong>每公里 3 元</strong> 計算，並於<strong>寫簽呈的經費概算表上附上 Google 地圖距離截圖</strong>。',
+        '<strong>核銷時應備文件</strong>：核銷時僅需填寫<strong>交通費領據</strong>即可（無需再附地圖截圖或票根）。'
+      ],
+      links: [
+        { text: '下載交通費領據', url: 'https://reurl.cc/jra6AL' }
+      ]
+    },
+    {
+      id: 'meal',
+      label: '🍱 膳宿費（便當餐費）',
+      title: '🍱 膳宿費（餐費）簽呈與核銷提醒',
+      reimburseDocs: ['🧾 膳宿費收據', '📋 簽到表'],
+      bullets: [
+        '<strong>每人每餐上限 120 元</strong>：概算表請載明預計用餐人數與單價（上限 120 元／人）。',
+        '<strong>收據與廠商資格</strong>：核銷收據上需蓋有<strong>公司印章（免用統一發票章或發票章）</strong>，並注意廠商是否有合法營業登記。',
+        '<strong>佐證名單</strong>：辦理研習或會議供餐，核銷時請檢附<strong>簽到表</strong>以核對用餐人數。'
+      ],
+      links: []
+    },
+    {
+      id: 'goods_books',
+      label: '📦 物品費／資料蒐集費',
+      title: '📦 物品費／資料蒐集費 簽呈與核銷提醒',
+      reimburseDocs: ['📝 估價單（物品／書籍）', '📦 出貨單（物品／書籍）', '🧾 物品／書籍收據', '📸 物品或書籍的照片'],
+      bullets: [
+        '<strong>嚴格依已報核計畫為準</strong>：採購品項、規格與數量，須以<strong>計畫書中已報核通過的項目為準</strong>，不可擅自變更為未核定項目。',
+        '<strong>物品費單價限制</strong>：單價不得逾 <strong>1 萬元</strong>，且以非屬學校內日常固定支出者為限。',
+        '<strong>資料蒐集上限</strong>：限購置或影印教學／計畫必需之參考圖書資料，全校每學年度上限 <strong>30 千元</strong>。',
+        '<strong>訪價與核銷單據</strong>：金額較高之物品須寫明<strong>明確單價與數量</strong>（代表已訪價）；核銷時備齊<strong>估價單、出貨單、收據</strong>及<strong>物品或書籍的照片</strong>。'
+      ],
+      links: []
+    },
+    {
+      id: 'misc_mat',
+      label: '✏️ 雜支／材料費',
+      title: '✏️ 雜支／材料費 簽呈與核銷提醒',
+      reimburseDocs: ['📝 估價單（雜支／材料超過 1 萬元）', '📦 出貨單（雜支／材料）', '🧾 雜支／材料收據', '📸 雜支與材料的照片'],
+      bullets: [
+        '<strong>雜支品項彈性寫法</strong>：概算表上須<strong>先列出預計購買的品項</strong>，最後加上一個 <strong>「等」</strong> 字（例如：文件夾、原子筆、A4影印紙等），以保留後續臨時加買其他文具耗材的空間。',
+        '<strong>超過 1 萬元需附估價單</strong>：若雜支或材料採購總額<strong>超過 1 萬元</strong>，請檢附<strong>估價單</strong>；材料費金額較高者需寫明明確單價與數量。',
+        '<strong>材料費每人每次上限 200 元</strong>：依參與課程／活動人數計算（每人每次補助 200 元），概算表請註明預計人數；核銷時需附<strong>出貨單、收據</strong>及<strong>雜支與材料的照片</strong>。'
+      ],
+      links: []
+    },
+    {
+      id: 'printing',
+      label: '🖨️ 印刷費',
+      title: '🖨️ 印刷費 簽呈與核銷提醒',
+      reimburseDocs: ['📝 估價單（印刷）', '🧾 印刷費收據', '📸 印刷品的照片'],
+      bullets: [
+        '<strong>載明具體印刷品項</strong>：簽呈與概算表須清楚列出<strong>印刷品項、數量與單價</strong>（例如：研習手冊、課程講義、海報、成果摺頁等）。',
+        '<strong>核銷單據與照片</strong>：核銷時請檢附<strong>估價單、收據</strong>及<strong>印刷品的照片</strong>。',
+        '<strong>禁止支用項目</strong>：不得支用於校刊編輯與印刷費、演出費及招生紀念品製作費。'
+      ],
+      links: []
+    },
+    {
+      id: 'bus_ins',
+      label: '🚌 租車／保險費（校外參訪）',
+      title: '🚌 租車／保險費（校外參訪・活動）簽呈撰寫提醒',
+      reimburseDocs: [],
+      noReimburseNote: 'ℹ️ 租車與保險費核銷事項非由本窗口經辦，此處僅提供簽呈編列上限參考。',
+      bullets: [
+        '<strong>租車費補助上限</strong>：<strong>每車每日補助最高 1 萬 2 千元（12 千元）</strong>，概算表請註明用車日期、車數與起訖地點。',
+        '<strong>平安保險費</strong>：非文康活動性質之活動，得為核予公假之參加人員投保平安保險。'
+      ],
+      links: [
+        { text: '下載投保名冊', url: 'https://reurl.cc/rYo0pZ' }
+      ]
+    }
+  ];
+
+  const selectedSignChecklist = new Set();
+  const checkedMasterDocs = new Set();
+
+  const DEFAULT_GUIDELINE_RECORDS = [
+    // 1. 表單下載（共 4 項，已移除簽呈範本）
+    { category: '表單下載', order: 1, title: '鐘點費領據', content: '外聘／內聘講師鐘點費核銷專用領據表單。', linkText: '下載鐘點費領據', linkUrl: 'https://reurl.cc/Omz6W9', linkText2: '', linkUrl2: '' },
+    { category: '表單下載', order: 2, title: '交通費領據', content: '講師或校內人員出差交通費報支領據表單。', linkText: '下載交通費領據', linkUrl: 'https://reurl.cc/jra6AL', linkText2: '', linkUrl2: '' },
+    { category: '表單下載', order: 3, title: '投保名冊', content: '辦理校外參訪或活動之平安保險投保名冊格式。', linkText: '下載投保名冊', linkUrl: 'https://reurl.cc/rYo0pZ', linkText2: '', linkUrl2: '' },
+    { category: '表單下載', order: 4, title: '成果報告空白', content: '新版高優計畫活動成果報告格式（需附至少 2 張活動照片）。', linkText: '下載成果報告空白', linkUrl: 'https://reurl.cc/kokpRK', linkText2: '', linkUrl2: '' },
+
+    // 2. 辦理流程（精簡三步驟：撰寫簽呈 ➔ 填表上傳 ➔ 執行與核銷結案）
+    {
+      category: '辦理流程', order: 1,
+      title: '👉 【步驟一】撰寫簽呈（事前規劃與編列）',
+      content: '〔經費查詢〕擬稿前，請先於本儀表板確認子計畫及各項目可用餘額。\n〔簽呈撰寫共同規範〕\n• 參考經費規劃，於簽呈或概算表中具體說明每一項之用途。\n• 如果高優計畫經費尚未審核通過（經費尚未撥核），需在簽呈內加上：「俟計畫核定撥款後，即於請購系統辦理取號」。\n• 執行採購或辦理活動時，請記得留存合格單據並拍照（詳見下方【步驟三】核銷檢核表）。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    },
+    {
+      category: '辦理流程', order: 2,
+      title: '👉 【步驟二】填校內填寫總表Excel（並上傳簽呈）',
+      content: '〔校內填寫總表〕請依辦理期別點選下方對應的 115-1 或 115-2 線上總表填寫，並於雲端硬碟上傳核章簽呈與成果報告。',
+      linkText: '開啟 115-1 校內總表', linkUrl: 'https://docs.google.com/spreadsheets/d/1W96ZFsdaHTbHcwa62oSTZ_m8XosVudM2nzbEH2DDtko/edit?usp=drive_link',
+      linkText2: '開啟 115-2 校內總表', linkUrl2: 'https://docs.google.com/spreadsheets/d/1iTMWY3himydRoQtLg87EszJBeWmD0UR2rnZtkJrNj5o/edit?gid=273740662#gid=273740662'
+    },
+    {
+      category: '辦理流程', order: 3,
+      title: '👉 【步驟三】活動執行與核銷結案（備齊單據交淵智・上傳成果報告）',
+      content: '• 活動辦理或採購完成後，請依下方「互動式核銷文件檢核表」備齊對應之領據、收據（需蓋有廠商發票章或免用統一發票章）、簽到表及照片。\n• 請將紙本核銷單據送交淵智，並將活動成果報告上傳至雲端硬碟（可使用新版成果報告格式填寫）。',
+      linkText: '新版成果報告格式下載', linkUrl: 'https://reurl.cc/kokpRK', linkText2: '', linkUrl2: ''
+    },
+
+    // 3. 常見問題 Q&A（記錄實務上遇到的突發疑難雜症，可透過雲端試算表第 3 個工作表隨時新增）
+    {
+      category: '常見問題QA', order: 1,
+      title: 'Q1：如果活動臨時改期、地點變更或講師更換，簽呈需要重簽嗎？',
+      content: 'A：\n• 若原核准簽呈之「經費項目、總金額與活動主旨」均未變更，僅調整辦理日期、地點或更換同職級講師，原則上無須重簽，請填具「異動簽（便簽）」或於原簽呈影本加註變更事由陳核後，一併附於核銷憑證中即可。\n• 若涉及「經費金額增加」或「新增原簽未列之經費科目（例如原無交通費需新增交通費）」，則必須另案簽准或重簽。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    },
+    {
+      category: '常見問題QA', order: 2,
+      title: 'Q2：不同子計畫之間（例如 A-1 與 A-2，或跨 A／B 計畫）可以互相勻支經費嗎？',
+      content: 'A：\n• 同一個大計畫內（例如 A-1 與 A-2 同屬 A 計畫）且相同經費科目，若經計畫主持人與承辦單位同意，可依校內程序辦理經費勻支。\n• 若為「跨大計畫（例如 A 計畫與 C 計畫之間）」或「變更為原核定計畫未編列之經費科目」，需依國教署高優計畫經費流用規定辦理，並事先知會教務處／主計室確認額度後簽准（在本儀表板總表備註欄加上 [勻支:目標子計畫] 即可自動追蹤流向）。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    },
+    {
+      category: '常見問題QA', order: 3,
+      title: 'Q3：原計畫編列的某項經費（例如「國內旅費」）用不完，可以改拿來支應「外聘講師鐘點費」或「雜支」嗎？',
+      content: 'A：\n• 可以依程序辦理「科目流用／勻支」，但不得違反教育部高優經費上限規定（例如：鐘點／授課費合計不得超過經常門 30%、物品／雜支／材料費不得超過 20%、印刷／膳宿／電腦軟體不得超過 10%）。\n• 辦理前請先至本儀表板「📊 預算分析」分頁查看最右側「法規上限檢核」欄位，確認流用後不會觸及上限紅線，並先簽准後方可執行。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    },
+    {
+      category: '常見問題QA', order: 4,
+      title: 'Q4：核銷時才發現實際金額比原簽呈概算多一點點，或收據品名寫得太簡略怎麼辦？',
+      content: 'A：\n• 實際核銷金額若「低於或等於」原簽准金額，可直接依實核銷；若「超過」原簽准金額，須先補簽追加預算後方能請款。\n• 收據／發票上的品名不可僅寫「文具一批」或「餐費」，必須載明具體品名、單價與數量（例如：便當 80 元 × 15 個 = 1,200 元），並確認蓋有廠商統一發票章或免用統一發票章（含統編）。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    },
+    {
+      category: '常見問題QA', order: 5,
+      title: 'Q5：已核准但確定不辦理的活動，或核銷完畢後剩下的零星結餘款，該如何處理？',
+      content: 'A：\n• 若原簽准活動因故取消不辦理，請通知承辦人（淵智）於校內總表將狀態註記為取消／釋出額度，並於本儀表板確認該筆預算釋回子計畫餘額，方便其他子計畫統籌運用。\n• 第 1 期與第 2 期經費各有執行期限，請務必於各期結報截止日前完成核銷送件。',
+      linkText: '', linkUrl: '', linkText2: '', linkUrl2: ''
+    }
+  ];
 
   const NHI_FEES = { '1': 4.686, '2': 4.482, 'ALL': 9.168 };
 
@@ -616,9 +1017,11 @@
 
   let rawRows = [];
   let activityLinkRecords = [];
+  let guidelineRecords = [];
   let mainSourceLabel = '';
   let linkSourceLabel = '';
-  let activeTab = 'subproject'; // 'subproject' | 'item' | 'matrix'
+  let guidelineSourceLabel = '';
+  let activeTab = 'subproject'; // 'subproject' | 'item' | 'matrix' | 'guidelines'
   let matrixMode = 'compare';   // 'compare' | 'remain' | 'budget' | 'used'
   let matrixPerspective = 'operational'; // 'operational' (業務帳：含勻支實際流向) | 'accounting' (會計帳：原核定編列科目)
   
@@ -958,21 +1361,26 @@
 
       const isSub = activeTab === 'subproject';
       const isMatrix = activeTab === 'matrix';
+      const isGuide = activeTab === 'guidelines';
 
-      document.getElementById('searchLabel').textContent = isMatrix
-        ? '搜尋經費項目：'
-        : (isSub ? '搜尋子計畫/活動：' : '搜尋經費項目/子計畫/活動：');
-      document.getElementById('searchInput').placeholder = isMatrix
-        ? '例如：鐘點費 或 膳宿費'
-        : (isSub ? '例如：國文科 或 A-1-06' : '例如：鐘點費 或 國內旅費');
+      document.getElementById('searchLabel').textContent = isGuide
+        ? '搜尋表單/規範關鍵字：'
+        : (isMatrix
+            ? '搜尋經費項目：'
+            : (isSub ? '搜尋子計畫/活動：' : '搜尋經費項目/子計畫/活動：'));
+      document.getElementById('searchInput').placeholder = isGuide
+        ? '例如：領據、120元、每公里3元、照片'
+        : (isMatrix
+            ? '例如：鐘點費 或 膳宿費'
+            : (isSub ? '例如：國文科 或 A-1-06' : '例如：鐘點費 或 國內旅費'));
 
-      document.getElementById('onlyExecutedGroup').style.display = isMatrix ? 'none' : 'flex';
-      document.getElementById('onlyUnexecutedGroup').style.display = isMatrix ? 'none' : 'flex';
-      document.getElementById('hideEmptyGroup').style.display = isMatrix ? 'none' : 'flex';
+      document.getElementById('onlyExecutedGroup').style.display = (isMatrix || isGuide) ? 'none' : 'flex';
+      document.getElementById('onlyUnexecutedGroup').style.display = (isMatrix || isGuide) ? 'none' : 'flex';
+      document.getElementById('hideEmptyGroup').style.display = (isMatrix || isGuide) ? 'none' : 'flex';
       document.getElementById('activityBoxToggleGroup').style.display = isSub ? 'flex' : 'none';
       document.getElementById('expandCollapseGroup').style.display = isMatrix ? 'none' : 'flex';
 
-      if (!isMatrix) {
+      if (!isMatrix && !isGuide) {
         document.getElementById('hideEmptyLabel').textContent = isSub ? '隱藏全部未動支子計畫' : '隱藏全部未動支項目';
       }
 
@@ -990,12 +1398,20 @@
   });
 
   document.getElementById('expandAllBtn').addEventListener('click', function() {
+    if (activeTab === 'guidelines') {
+      document.querySelectorAll('.rule-acc-item').forEach(item => item.classList.remove('collapsed'));
+      return;
+    }
     document.querySelectorAll('.project-card').forEach(card => {
       card.classList.remove('collapsed');
       collapsedState[activeTab][card.dataset.key] = false;
     });
   });
   document.getElementById('collapseAllBtn').addEventListener('click', function() {
+    if (activeTab === 'guidelines') {
+      document.querySelectorAll('.rule-acc-item').forEach(item => item.classList.add('collapsed'));
+      return;
+    }
     document.querySelectorAll('.project-card').forEach(card => {
       card.classList.add('collapsed');
       collapsedState[activeTab][card.dataset.key] = true;
@@ -1508,6 +1924,302 @@
     container.appendChild(wrapper);
   }
 
+  // =========================================================================
+  // 渲染第4分頁：表單下載與核銷規範（支援雲端第3個CSV動態覆蓋 + 內建預設範本）
+  // =========================================================================
+  function renderGuidelinesTab(keyword, container) {
+    const isUsingCloud = guidelineRecords.length > 0;
+    const sourceList = isUsingCloud ? guidelineRecords : DEFAULT_GUIDELINE_RECORDS;
+
+    const filteredList = sourceList.filter(rec => {
+      if (!keyword) return true;
+      const hay = (rec.category + ' ' + rec.title + ' ' + rec.content + ' ' + rec.linkText + ' ' + rec.linkText2).toLowerCase();
+      return hay.includes(keyword);
+    });
+
+    const sortByOrder = (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999);
+    const downloads = filteredList.filter(r => r.category.includes('下載') || r.category.includes('表單')).sort(sortByOrder);
+    const steps = filteredList.filter(r => r.category.includes('流程') || r.category.includes('步驟')).sort(sortByOrder);
+    const rules = filteredList.filter(r => !r.category.includes('下載') && !r.category.includes('表單') && !r.category.includes('流程') && !r.category.includes('步驟')).sort(sortByOrder);
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'guide-wrapper';
+
+    const bannerHtml = isUsingCloud
+      ? '<div class="guide-source-banner is-cloud"><span>✅ <strong>已同步雲端規範與表單資料表</strong>（來源：' + guidelineSourceLabel + '，共 ' + guidelineRecords.length + ' 筆）</span><span>在 Google 試算表修改後，按右上角「🔄 重新同步雲端」即可即時更新</span></div>'
+      : '<div class="guide-source-banner"><span>💡 <strong>目前顯示為系統內建預設範本</strong>（已整合您的表單短網址、四步驟 SOP 與各項費用細節）</span><span>日後若在 Google 試算表新增第 3 個工作表並將 CSV 網址填入 <code>CLOUD_CSV_URLS.guidelines</code>（或用本機匯入 CSV），即可隨時線上修改！</span></div>';
+
+    // 區塊一：常用表單下載
+    let dlSectionHtml = '';
+    if (downloads.length > 0) {
+      const dlCards = downloads.map(d => {
+        const btn1 = d.linkUrl ? '<a class="form-dl-btn" href="' + d.linkUrl + '" target="_blank" rel="noopener noreferrer">📥 ' + (d.linkText || '下載表單') + '</a>' : '';
+        const btn2 = d.linkUrl2 ? '<a class="form-dl-btn secondary" href="' + d.linkUrl2 + '" target="_blank" rel="noopener noreferrer">🔗 ' + (d.linkText2 || '相關連結') + '</a>' : '';
+        return '<div class="form-dl-card">' +
+          '<div>' +
+            '<div class="form-dl-title">📄 ' + d.title + '</div>' +
+            (d.content ? '<div class="form-dl-desc" style="margin-top:5px;">' + d.content + '</div>' : '') +
+          '</div>' +
+          '<div class="form-dl-actions">' + btn1 + btn2 + '</div>' +
+        '</div>';
+      }).join('');
+
+      dlSectionHtml =
+        '<div class="guide-section">' +
+          '<div class="guide-section-header">' +
+            '<div class="guide-section-title">📥 常用核銷表單與範本下載（共 ' + downloads.length + ' 項）</div>' +
+            '<span style="font-size:0.8rem; color:#cbd5e1;">點擊按鈕直接開啟雲端表單</span>' +
+          '</div>' +
+          '<div class="guide-section-body"><div class="form-download-grid">' + dlCards + '</div></div>' +
+        '</div>';
+    }
+
+    // 步驟一專用：互動式「簽呈撰寫編列提醒」勾選器（專注於金額上限、品項寫法、距離截圖等事前規範）
+    function buildStep1SignChecklistHtml() {
+      const pillsHtml = SIGN_CHECKLIST_ITEMS.map(item => {
+        const isChecked = selectedSignChecklist.has(item.id);
+        return '<label class="sign-check-pill' + (isChecked ? ' checked' : '') + '">' +
+          '<input type="checkbox" data-sign-id="' + item.id + '"' + (isChecked ? ' checked' : '') + ' />' +
+          '<span>' + item.label + '</span>' +
+        '</label>';
+      }).join('');
+
+      const activeItems = SIGN_CHECKLIST_ITEMS.filter(item => selectedSignChecklist.has(item.id));
+      let notesHtml = '';
+      if (activeItems.length > 0) {
+        const cardsHtml = activeItems.map(item => {
+          const liHtml = item.bullets.map(b => '<li>' + b + '</li>').join('');
+          const hintBar = (item.reimburseDocs && item.reimburseDocs.length > 0)
+            ? '<div style="margin-top:6px; font-size:0.79rem; color:#1d4ed8; font-weight:600;">💡 事後核銷需備妥：' + item.reimburseDocs.join('、') + '（詳見步驟三）</div>'
+            : (item.noReimburseNote ? '<div style="margin-top:6px; font-size:0.79rem; color:#64748b;">' + item.noReimburseNote + '</div>' : '');
+
+          return '<div class="sign-note-card">' +
+            '<div class="sign-note-card-title"><span>' + item.title.replace('簽呈與核銷提醒', '簽呈撰寫提醒') + '</span></div>' +
+            '<ul>' + liHtml + '</ul>' +
+            hintBar +
+          '</div>';
+        }).join('');
+
+        notesHtml = '<div class="sign-dynamic-notes">' + cardsHtml + '</div>';
+      } else {
+        notesHtml = '<div style="margin-top:9px; font-size:0.82rem; color:#9a3412;">👆 請勾選本次簽呈預計動支的經費項目（可複選），下方將顯示<strong>簽呈與概算表編列注意事項</strong>。</div>';
+      }
+
+      const clearBtnHtml = activeItems.length > 0
+        ? '<button type="button" class="clear-sign-checks-btn" style="background:#fff; border:1px solid #fdba74; color:#9a3412; border-radius:5px; padding:2px 8px; font-size:0.76rem; cursor:pointer; font-weight:600;">清除全部勾選</button>'
+        : '';
+
+      return '<div class="sign-checklist-box">' +
+        '<div class="sign-checklist-prompt">' +
+          '<span>☑️ 簽呈編列檢核：請問本次簽呈要辦理哪些項目？（可複選）</span>' +
+          clearBtnHtml +
+        '</div>' +
+        '<div class="sign-check-options">' + pillsHtml + '</div>' +
+        notesHtml +
+      '</div>';
+    }
+
+    // 步驟三專用：互動式「核銷必備文件檢核表」（直接對應核銷階段，彙整專屬單據並可逐項打勾確認）
+    function buildStep3ReimburseChecklistHtml() {
+      const pillsHtml = SIGN_CHECKLIST_ITEMS.map(item => {
+        const isChecked = selectedSignChecklist.has(item.id);
+        return '<label class="sign-check-pill' + (isChecked ? ' checked' : '') + '">' +
+          '<input type="checkbox" data-sign-id="' + item.id + '"' + (isChecked ? ' checked' : '') + ' />' +
+          '<span>' + item.label + '</span>' +
+        '</label>';
+      }).join('');
+
+      const activeItems = SIGN_CHECKLIST_ITEMS.filter(item => selectedSignChecklist.has(item.id));
+      let notesHtml = '';
+      if (activeItems.length > 0) {
+        const cardsHtml = activeItems.map(item => {
+          const linksHtml = (item.links && item.links.length)
+            ? '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + item.links.map(lk =>
+                '<a class="form-dl-btn" style="padding:3px 9px; font-size:0.76rem;" href="' + lk.url + '" target="_blank" rel="noopener noreferrer">📥 ' + lk.text + '</a>'
+              ).join('') + '</div>'
+            : '';
+
+          let docsBannerHtml = '';
+          if (item.reimburseDocs && item.reimburseDocs.length > 0) {
+            const badges = item.reimburseDocs.map(doc => '<span class="reimburse-doc-badge">' + doc + '</span>').join('');
+            docsBannerHtml = '<div class="reimburse-docs-banner" style="margin-bottom:0;">' +
+              '<span class="reimburse-docs-label">📁 核銷必備文件：</span>' + badges +
+            '</div>';
+          } else if (item.noReimburseNote) {
+            docsBannerHtml = '<div class="reimburse-docs-none" style="margin-bottom:0;">' + item.noReimburseNote + '</div>';
+          }
+
+          return '<div class="sign-note-card" style="background:#f8fafc; border-color:#cbd5e1; border-left:4px solid #2563eb;">' +
+            '<div class="sign-note-card-title" style="color:#1e3a8a;"><span>' + item.label + '</span>' + linksHtml + '</div>' +
+            docsBannerHtml +
+          '</div>';
+        }).join('');
+
+        const mergedDocs = [];
+        const seenDocLabels = new Set();
+        activeItems.forEach(item => {
+          (item.reimburseDocs || []).forEach(doc => {
+            if (!seenDocLabels.has(doc)) {
+              seenDocLabels.add(doc);
+              mergedDocs.push(doc);
+            }
+          });
+        });
+
+        let masterChecklistHtml = '';
+        if (mergedDocs.length > 0) {
+          const docCheckPills = mergedDocs.map(doc => {
+            const isDocDone = checkedMasterDocs.has(doc);
+            return '<label class="master-doc-check' + (isDocDone ? ' done' : '') + '">' +
+              '<input type="checkbox" data-master-doc="' + doc.replace(/"/g, '&quot;') + '"' + (isDocDone ? ' checked' : '') + ' />' +
+              '<span>' + doc + '</span>' +
+            '</label>';
+          }).join('');
+
+          masterChecklistHtml = '<div class="master-reimburse-box">' +
+            '<div class="master-reimburse-header">' +
+              '<div class="master-reimburse-title">✅ 本次案件「核銷必備文件」總檢核表（已自動彙整所選項目）</div>' +
+              '<div class="master-reimburse-sub">送件前可逐項點擊打勾確認（已完成 ' + mergedDocs.filter(d => checkedMasterDocs.has(d)).length + ' / ' + mergedDocs.length + ' 項）</div>' +
+            '</div>' +
+            '<div class="master-reimburse-list">' + docCheckPills + '</div>' +
+          '</div>';
+        }
+
+        notesHtml = '<div class="sign-dynamic-notes">' + cardsHtml + '</div>' + masterChecklistHtml;
+      } else {
+        notesHtml = '<div style="margin-top:9px; font-size:0.82rem; color:#1e40af;">👆 請勾選本次要辦理核銷的經費項目（可複選），下方將自動彙整<strong>本次案件核銷必備文件總檢核表</strong>與空白表單下載鈕。</div>';
+      }
+
+      const clearBtnHtml = activeItems.length > 0
+        ? '<button type="button" class="clear-sign-checks-btn" style="background:#fff; border:1px solid #93c5fd; color:#1e40af; border-radius:5px; padding:2px 8px; font-size:0.76rem; cursor:pointer; font-weight:600;">清除全部勾選</button>'
+        : '';
+
+      return '<div class="sign-checklist-box" style="border-color:#93c5fd; background:#f8fafc;">' +
+        '<div class="sign-checklist-prompt" style="color:#1e3a8a;">' +
+          '<span>📁 核銷單據檢核：請問本次要核銷哪些經費項目？（可複選，與步驟一同步連動）</span>' +
+          clearBtnHtml +
+        '</div>' +
+        '<div class="sign-check-options">' + pillsHtml + '</div>' +
+        notesHtml +
+      '</div>';
+    }
+
+    // 區塊二：辦理流程精簡三步驟 SOP
+    let stepsSectionHtml = '';
+    if (steps.length > 0) {
+      const stepColorOrder = [0, 1, 2]; // 橘、紫、綠
+      const stepCards = steps.map((st, idx) => {
+        const btn1 = st.linkUrl ? '<a class="form-dl-btn" href="' + st.linkUrl + '" target="_blank" rel="noopener noreferrer">🔗 ' + (st.linkText || '開啟連結') + '</a>' : '';
+        const btn2 = st.linkUrl2 ? '<a class="form-dl-btn secondary" href="' + st.linkUrl2 + '" target="_blank" rel="noopener noreferrer">🔗 ' + (st.linkText2 || '相關連結') + '</a>' : '';
+        const linksBlock = (btn1 || btn2) ? '<div class="sop-step-links">' + btn1 + btn2 + '</div>' : '';
+        const isStep1 = st.title.includes('步驟一') || idx === 0;
+        const isStep3 = st.title.includes('步驟三') || idx === steps.length - 1;
+        const checklistBlock = isStep1
+          ? buildStep1SignChecklistHtml()
+          : (isStep3 ? buildStep3ReimburseChecklistHtml() : '');
+        return '<div class="sop-step-card step-' + stepColorOrder[idx % 3] + '">' +
+          '<div class="sop-step-title">' + st.title + '</div>' +
+          (st.content ? '<div class="sop-step-content">' + st.content + '</div>' : '') +
+          checklistBlock +
+          linksBlock +
+        '</div>';
+      }).join('');
+
+      stepsSectionHtml =
+        '<div class="guide-section">' +
+          '<div class="guide-section-header" style="background:#0f172a;">' +
+            '<div class="guide-section-title">🧭 計畫執行與核銷標準流程（三步驟 SOP）</div>' +
+            '<span style="font-size:0.8rem; color:#cbd5e1;">步驟一：撰寫簽呈 ➔ 步驟二：填表上傳 ➔ 步驟三：執行與核銷結案</span>' +
+          '</div>' +
+          '<div class="guide-section-body"><div class="sop-steps-list">' + stepCards + '</div></div>' +
+        '</div>';
+    }
+
+    // 區塊三：常見問題 Q&A（可展開／收合摺疊清單）
+    let rulesSectionHtml = '';
+    if (rules.length > 0) {
+      const ruleItemsHtml = rules.map((r, idx) => {
+        const btn1 = r.linkUrl ? '<a class="form-dl-btn" href="' + r.linkUrl + '" target="_blank" rel="noopener noreferrer">📥 ' + (r.linkText || '下載附件') + '</a>' : '';
+        const btn2 = r.linkUrl2 ? '<a class="form-dl-btn secondary" href="' + r.linkUrl2 + '" target="_blank" rel="noopener noreferrer">🔗 ' + (r.linkText2 || '相關連結') + '</a>' : '';
+        const linksBlock = (btn1 || btn2) ? '<div class="rule-acc-links">' + btn1 + btn2 + '</div>' : '';
+        return '<div class="rule-acc-item collapsed">' +
+          '<div class="rule-acc-header">' +
+            '<div class="rule-acc-left"><span class="rule-acc-arrow">▼</span><span>' + r.title + '</span></div>' +
+            ((r.linkUrl || r.linkUrl2) ? '<span style="font-size:0.75rem; color:#2563eb; font-weight:600;">📎 附表單/連結</span>' : '') +
+          '</div>' +
+          '<div class="rule-acc-body">' +
+            '<div>' + (r.content || '') + '</div>' +
+            linksBlock +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      rulesSectionHtml =
+        '<div class="guide-section">' +
+          '<div class="guide-section-header" style="background:#334155;">' +
+            '<div class="guide-section-title">💬 常見問題 Q&amp;A（共 ' + rules.length + ' 則）</div>' +
+            '<span style="font-size:0.8rem; color:#cbd5e1;">點擊題目可展開／收合解答</span>' +
+          '</div>' +
+          '<div class="guide-section-body">' +
+            '<div class="rule-accordion-list">' + ruleItemsHtml + '</div>' +
+            '<div class="csv-schema-box">' +
+              '🛠️ <strong>如何隨時新增或修改 Q&amp;A、表單與流程（可直接匯入配套 Excel 檔至 Google 試算表）：</strong><br>' +
+              '1. 將配套 Excel 檔（<code>115高優計畫_表單與核銷規範資料庫.xlsx</code>）匯入您的 Google 試算表成為第 3 個工作表（工作表名稱建議：<code>表單與規範</code>）。<br>' +
+              '2. 點選 Google 試算表「檔案 ➔ 分享 ➔ 發佈到網路」，選擇該工作表並以 <strong>逗號分隔值 (.csv)</strong> 發佈，複製網址貼入本網頁程式碼的 <code>CLOUD_CSV_URLS.guidelines</code>（或直接按右上角「📂 本機匯入 CSV」測試），之後只要在 Google 試算表新增一列 <code>常見問題QA</code> 就會自動出現在這裡！' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    const emptySearchHtml = (!downloads.length && !steps.length && !rules.length)
+      ? '<div class="empty-state" style="padding:36px 20px;">找不到符合「' + keyword + '」的表單或規範，請嘗試其他關鍵字。</div>'
+      : '';
+
+    wrapper.innerHTML = bannerHtml + dlSectionHtml + stepsSectionHtml + rulesSectionHtml + emptySearchHtml;
+
+    // 綁定摺疊展開事件
+    wrapper.querySelectorAll('.rule-acc-header').forEach(hdr => {
+      hdr.addEventListener('click', function() {
+        this.parentElement.classList.toggle('collapsed');
+      });
+    });
+
+    // 綁定互動式簽呈項目勾選事件
+    wrapper.querySelectorAll('input[data-sign-id]').forEach(chk => {
+      chk.addEventListener('change', function() {
+        const id = this.dataset.signId;
+        if (this.checked) {
+          selectedSignChecklist.add(id);
+        } else {
+          selectedSignChecklist.delete(id);
+        }
+        render();
+      });
+    });
+
+    wrapper.querySelectorAll('input[data-master-doc]').forEach(chk => {
+      chk.addEventListener('change', function() {
+        const docName = this.dataset.masterDoc;
+        if (this.checked) {
+          checkedMasterDocs.add(docName);
+        } else {
+          checkedMasterDocs.delete(docName);
+        }
+        render();
+      });
+    });
+
+    wrapper.querySelectorAll('.clear-sign-checks-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        selectedSignChecklist.clear();
+        checkedMasterDocs.clear();
+        render();
+      });
+    });
+
+    container.appendChild(wrapper);
+  }
+
   function render() {
     if (!rawRows.length) return;
     const period = document.getElementById('periodSelect').value;
@@ -1611,6 +2323,12 @@
     // 若目前位於第3分頁「預算分析」，呼叫交叉矩陣渲染函式（grandTotal 為該期經常門核定總經費）
     if (activeTab === 'matrix') {
       renderMatrixTab(filtered, period, keyword, container, grandTotal, nhiFee, usedNhiFee);
+      return;
+    }
+
+    // 若目前位於第4分頁「表單下載與核銷規範」，渲染下載卡片、四步驟SOP與費用規範摺疊清單
+    if (activeTab === 'guidelines') {
+      renderGuidelinesTab(keyword, container);
       return;
     }
 
@@ -1721,7 +2439,7 @@
         })
         .sort((a, b) => a.key.localeCompare(b.key, 'zh-TW'));
 
-      const isCollapsed = !!collapsedState[activeTab][g.key];
+      const isCollapsed = collapsedState[activeTab][g.key] !== undefined ? collapsedState[activeTab][g.key] : true;
 
       const card = document.createElement('div');
       card.className = 'project-card ' + getCardColorClass(g.key) + (isCollapsed ? ' collapsed' : '');
@@ -1863,13 +2581,30 @@
       return true;
     }
 
-    showError('「' + sourceName + '」的欄位不符（讀到欄位：' + cols.join('、') + '），無法辨識為總表或活動連結表。');
+    if (cols.includes('類別') && cols.includes('標題')) {
+      guidelineRecords = rows.map((r, idx) => ({
+        category: (r['類別'] || '常見問題QA').trim(),
+        order: parseNum(r['排序']) || (idx + 1),
+        title: (r['標題'] || '').trim(),
+        content: (r['說明內容'] || r['內容'] || '').trim(),
+        linkText: (r['連結名稱'] || '').trim(),
+        linkUrl: (r['連結網址'] || '').trim(),
+        linkText2: (r['連結名稱2'] || '').trim(),
+        linkUrl2: (r['連結網址2'] || '').trim()
+      })).filter(r => r.title);
+      guidelineSourceLabel = sourceName;
+      updateStatusBar();
+      return true;
+    }
+
+    showError('「' + sourceName + '」的欄位不符（讀到欄位：' + cols.join('、') + '），無法辨識為總表、活動連結表或規範下載表。');
     return false;
   }
 
   async function syncFromGoogleSheets() {
     const mainUrl = (CLOUD_CSV_URLS.mainTable || '').trim();
     const linkUrl = (CLOUD_CSV_URLS.activityLinks || '').trim();
+    const guideUrl = (CLOUD_CSV_URLS.guidelines || '').trim();
 
     if (!mainUrl) {
       updateStatusBar();
@@ -1891,17 +2626,16 @@
         fetch(cacheBuster(mainUrl)).then(function(r) {
           if (!r.ok) throw new Error('無法讀取總表網址（HTTP ' + r.status + '）');
           return r.text();
-        })
+        }),
+        linkUrl ? fetch(cacheBuster(linkUrl)).then(function(r) {
+          if (!r.ok) throw new Error('無法讀取活動連結網址（HTTP ' + r.status + '）');
+          return r.text();
+        }) : Promise.resolve(null),
+        guideUrl ? fetch(cacheBuster(guideUrl)).then(function(r) {
+          if (!r.ok) throw new Error('無法讀取規範與表單網址（HTTP ' + r.status + '）');
+          return r.text();
+        }) : Promise.resolve(null)
       ];
-
-      if (linkUrl) {
-        tasks.push(
-          fetch(cacheBuster(linkUrl)).then(function(r) {
-            if (!r.ok) throw new Error('無法讀取活動連結網址（HTTP ' + r.status + '）');
-            return r.text();
-          })
-        );
-      }
 
       const results = await Promise.all(tasks);
       const nowTime = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
@@ -1909,6 +2643,9 @@
       ingestParsedCsv(results[0], '雲端試算表 (' + nowTime + '同步)');
       if (results[1]) {
         ingestParsedCsv(results[1], '雲端試算表 (' + nowTime + '同步)');
+      }
+      if (results[2]) {
+        ingestParsedCsv(results[2], '雲端試算表 (' + nowTime + '同步)');
       }
 
       if (rawRows.length) render();
