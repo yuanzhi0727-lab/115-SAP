@@ -793,7 +793,8 @@
       bullets: [
         '<strong>每人每餐上限 120 元</strong>：概算表請載明預計用餐人數與單價（上限 120 元／人）。',
         '<strong>收據與廠商資格</strong>：核銷收據上需蓋有<strong>公司印章（免用統一發票章或發票章）</strong>，並注意廠商是否有合法營業登記。',
-        '<strong>佐證名單</strong>：辦理研習或會議供餐，核銷時請檢附<strong>簽到表</strong>以核對用餐人數。'
+        '<strong>佐證名單</strong>：辦理研習或會議供餐，核銷時請檢附<strong>簽到表</strong>以核對用餐人數。',
+        '<strong style="color:#dc2626;">代墊付款限制</strong>：採購代墊時，<strong>嚴禁使用信用卡刷卡</strong>，亦<strong>不可參與商店會員點數累積或存個人載具</strong>（須以現金或匯款支付並開立統編紙本發票／收據）。'
       ],
       links: []
     },
@@ -806,7 +807,8 @@
         '<strong>嚴格依已報核計畫為準</strong>：採購品項、規格與數量，須以<strong>計畫書中已報核通過的項目為準</strong>，不可擅自變更為未核定項目。',
         '<strong>物品費單價限制</strong>：單價不得逾 <strong>1 萬元</strong>，且以非屬學校內日常固定支出者為限。',
         '<strong>資料蒐集上限</strong>：限購置或影印教學／計畫必需之參考圖書資料，全校每學年度上限 <strong>30 千元</strong>。',
-        '<strong>訪價與核銷單據</strong>：金額較高之物品須寫明<strong>明確單價與數量</strong>（代表已訪價）；核銷時備齊<strong>估價單、出貨單、收據</strong>及<strong>物品或書籍的照片</strong>。'
+        '<strong>訪價與核銷單據</strong>：金額較高之物品須寫明<strong>明確單價與數量</strong>（代表已訪價）；核銷時備齊<strong>估價單、出貨單、收據</strong>及<strong>物品或書籍的照片</strong>。',
+        '<strong style="color:#dc2626;">代墊付款限制</strong>：採購代墊時，<strong>嚴禁使用信用卡刷卡</strong>，亦<strong>不可參與商店會員點數累積或存個人載具</strong>（須以現金或匯款支付並開立統編紙本發票／收據）。'
       ],
       links: []
     },
@@ -818,7 +820,8 @@
       bullets: [
         '<strong>雜支品項彈性寫法</strong>：概算表上須<strong>先列出預計購買的品項</strong>，最後加上一個 <strong>「等」</strong> 字（例如：文件夾、原子筆、A4影印紙等），以保留後續臨時加買其他文具耗材的空間。',
         '<strong>超過 1 萬元需附估價單</strong>：若雜支或材料採購總額<strong>超過 1 萬元</strong>，請檢附<strong>估價單</strong>；材料費金額較高者需寫明明確單價與數量。',
-        '<strong>材料費每人每次上限 200 元</strong>：依參與課程／活動人數計算（每人每次補助 200 元），概算表請註明預計人數；核銷時需附<strong>出貨單、收據</strong>及<strong>雜支與材料的照片</strong>。'
+        '<strong>材料費每人每次上限 200 元</strong>：依參與課程／活動人數計算（每人每次補助 200 元），概算表請註明預計人數；核銷時需附<strong>出貨單、收據</strong>及<strong>雜支與材料的照片</strong>。',
+        '<strong style="color:#dc2626;">代墊付款限制</strong>：採購代墊時，<strong>嚴禁使用信用卡刷卡</strong>，亦<strong>不可參與商店會員點數累積或存個人載具</strong>（須以現金或匯款支付並開立統編紙本發票／收據）。'
       ],
       links: []
     },
@@ -2114,9 +2117,19 @@
         const linksBlock = (btn1 || btn2) ? '<div class="sop-step-links">' + btn1 + btn2 + '</div>' : '';
         const isStep1 = st.title.includes('步驟一') || idx === 0;
         const isStep3 = st.title.includes('步驟三') || idx === steps.length - 1;
+        const taxInfoBannerHtml = isStep3
+          ? '<div style="margin:10px 0 6px 0; padding:10px 14px; background:#eff6ff; border:1.5px solid #93c5fd; border-left:5px solid #2563eb; border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">' +
+              '<div style="font-size:0.9rem; color:#1e3a8a; line-height:1.5;">' +
+                '🏫 <strong>開立發票／收據抬頭與統一編號：</strong>' +
+                '買受人抬頭 <strong style="color:#0f172a; background:#ffffff; padding:2px 8px; border-radius:5px; border:1px solid #bfdbfe;">國立南科國際實驗高級中學</strong> ｜ ' +
+                '統一編號 <strong style="color:#dc2626; font-size:1.02rem; background:#ffffff; padding:2px 9px; border-radius:5px; border:1px solid #fca5a5; letter-spacing:0.04em;">09561093</strong>' +
+              '</div>' +
+              '<button type="button" class="copy-tax-btn" data-tax="09561093" style="background:#2563eb; color:#ffffff; border:none; border-radius:6px; padding:4px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;">📋 複製統編</button>' +
+            '</div>'
+          : '';
         const checklistBlock = isStep1
           ? buildStep1SignChecklistHtml()
-          : (isStep3 ? buildStep3ReimburseChecklistHtml() : '');
+          : (isStep3 ? (taxInfoBannerHtml + buildStep3ReimburseChecklistHtml()) : '');
         return '<div class="sop-step-card step-' + stepColorOrder[idx % 3] + '">' +
           '<div class="sop-step-title">' + st.title + '</div>' +
           (st.content ? '<div class="sop-step-content">' + st.content + '</div>' : '') +
@@ -2214,6 +2227,21 @@
         selectedSignChecklist.clear();
         checkedMasterDocs.clear();
         render();
+      });
+    });
+
+    wrapper.querySelectorAll('.copy-tax-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const taxId = this.dataset.tax || '09561093';
+        const self = this;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(taxId).then(() => {
+            self.textContent = '✅ 已複製 09561093';
+            setTimeout(() => { self.textContent = '📋 複製統編'; }, 1800);
+          });
+        } else {
+          self.textContent = '統編：09561093';
+        }
       });
     });
 
