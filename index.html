@@ -640,6 +640,41 @@
       margin-top: 12px; padding: 12px 15px; background: #f8fafc;
       border: 1px dashed #94a3b8; border-radius: 8px; font-size: 0.82rem; color: #475569;
     }
+    /* 網頁最下方：試算表備註欄語法小抄（預設收合） */
+    .syntax-footer {
+      margin-top: 28px; margin-bottom: 12px;
+      background: var(--card); border: 1px dashed #94a3b8;
+      border-radius: 10px; overflow: hidden;
+      font-size: 0.84rem; color: #334155;
+    }
+    .syntax-footer summary {
+      padding: 10px 16px; cursor: pointer; user-select: none;
+      font-weight: 700; color: #475569; background: #f8fafc;
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    .syntax-footer summary::-webkit-details-marker { display: none; }
+    .syntax-footer summary:hover { background: #f1f5f9; color: #0f172a; }
+    .syntax-footer-body {
+      padding: 14px 18px; border-top: 1px solid #e2e8f0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+      line-height: 1.65;
+    }
+    .syntax-block h4 {
+      margin: 0 0 6px 0; font-size: 0.9rem; color: #0f172a;
+    }
+    .syntax-block ul { margin: 0; padding-left: 18px; }
+    .syntax-block li { margin-bottom: 4px; }
+    .syntax-block code {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+      padding: 1px 6px; border-radius: 4px; font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .syntax-copy-btn {
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd;
+      border-radius: 4px; padding: 1px 7px; font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; margin-left: 6px; vertical-align: middle;
+    }
+    .syntax-copy-btn:hover { background: #dbeafe; }
   </style>
 </head>
 <body>
@@ -733,6 +768,31 @@
     <h2 id="emptyTitle">⏳ 正在從 Google 雲端試算表同步資料...</h2>
     <p id="emptyDesc">請稍候片刻；若網路連線受限，亦可點擊右上角「📂 本機匯入 CSV」同時選取總表與活動紀錄 CSV 檔。</p>
   </div>
+
+  <details class="syntax-footer">
+    <summary>
+      <span>🛠️ 試算表備註欄語法小抄（管理員備忘：活動小卡抓取／勻支規則）</span>
+      <span style="font-size:0.78rem; color:#64748b; font-weight:500;">點擊展開或收合 ▾</span>
+    </summary>
+    <div class="syntax-footer-body">
+      <div class="syntax-block">
+        <h4>1. 活動小卡抓取規則（讀到第一個句號 <code>。</code> 為止）</h4>
+        <ul>
+          <li><strong>標準活動：</strong><code>YYYYMMDD_活動名稱_支用項目 - 補充說明。</code></li>
+          <li><strong>簽呈案件：</strong><code>YYYYMMDD(簽)_活動名稱_支用項目 - 補充說明。</code>（加 <code>(簽)</code> 會顯示紫色標籤）</li>
+          <li><strong>範例：</strong><code>20261222(簽)_SEL情緒卡牌印刷_印刷費 - 3000元。</code><button type="button" class="syntax-copy-btn" data-copy="20261222(簽)_SEL情緒卡牌印刷_印刷費 - 3000元。">複製</button></li>
+        </ul>
+      </div>
+      <div class="syntax-block">
+        <h4>2. 跨子計畫／跨科目「勻支」語法</h4>
+        <ul>
+          <li><strong>僅換子計畫：</strong><code>[勻支:B-2]</code><button type="button" class="syntax-copy-btn" data-copy="[勻支:B-2]">複製</button></li>
+          <li><strong>換子計畫＋換科目：</strong><code>[勻支:B-2|印刷費]</code><button type="button" class="syntax-copy-btn" data-copy="[勻支:B-2|印刷費]">複製</button></li>
+          <li><strong>換子計畫＋換科目＋指定新小卡名稱：</strong><br><code>[勻支:B-2|印刷費|20261222(簽)_SEL情緒卡牌印刷]</code><button type="button" class="syntax-copy-btn" data-copy="[勻支:B-2|印刷費|20261222(簽)_SEL情緒卡牌印刷]">複製</button><br><span style="color:#64748b; font-size:0.79rem;">來源端表格保留原簽呈紀錄；接收端 B-2 會將同名稱的勻支合併成一張新小卡，並顯示「原簽呈：…」來源。</span></li>
+        </ul>
+      </div>
+    </div>
+  </details>
 </div>
 
 <script>
@@ -787,6 +847,7 @@
     },
     {
       id: 'meal',
+      reimburseWarning: '⚠️ 不可刷卡、不可報會員集點；發票無品項請手寫並簽名',
       label: '🍱 膳宿費（便當餐費）',
       title: '🍱 膳宿費（餐費）簽呈與核銷提醒',
       reimburseDocs: ['🧾 膳宿費收據', '📋 簽到表'],
@@ -800,6 +861,7 @@
     },
     {
       id: 'goods_books',
+      reimburseWarning: '⚠️ 不可刷卡、不可報會員集點；發票無品項請手寫並簽名',
       label: '📦 物品費／資料蒐集費',
       title: '📦 物品費／資料蒐集費 簽呈與核銷提醒',
       reimburseDocs: ['📝 估價單（物品／書籍）', '📦 出貨單（物品／書籍）', '🧾 物品／書籍收據', '📸 物品或書籍的照片'],
@@ -807,6 +869,7 @@
         '<strong>嚴格依已報核計畫為準</strong>：採購品項、規格與數量，須以<strong>計畫書中已報核通過的項目為準</strong>，不可擅自變更為未核定項目。',
         '<strong>物品費單價限制</strong>：單價不得逾 <strong>1 萬元</strong>，且以非屬學校內日常固定支出者為限。',
         '<strong>資料蒐集上限</strong>：限購置或影印教學／計畫必需之參考圖書資料，全校每學年度上限 <strong>30 千元</strong>。',
+        '<strong style="color:#dc2626;">資料蒐集費會辦程序</strong>：購置之圖書資料需<strong>送圖書館編目</strong>，因此<strong>簽呈必須會辦圖書館</strong>。',
         '<strong>訪價與核銷單據</strong>：金額較高之物品須寫明<strong>明確單價與數量</strong>（代表已訪價）；核銷時備齊<strong>估價單、出貨單、收據</strong>及<strong>物品或書籍的照片</strong>。',
         '<strong style="color:#dc2626;">代墊付款限制</strong>：採購代墊時，<strong>嚴禁使用信用卡刷卡</strong>，亦<strong>不可參與商店會員點數累積或存個人載具</strong>（須以現金或匯款支付並開立統編紙本發票／收據）。'
       ],
@@ -814,6 +877,7 @@
     },
     {
       id: 'misc_mat',
+      reimburseWarning: '⚠️ 不可刷卡、不可報會員集點；發票無品項請手寫並簽名',
       label: '✏️ 雜支／材料費',
       title: '✏️ 雜支／材料費 簽呈與核銷提醒',
       reimburseDocs: ['📝 估價單（雜支／材料超過 1 萬元）', '📦 出貨單（雜支／材料）', '🧾 雜支／材料收據', '📸 雜支與材料的照片'],
@@ -1268,18 +1332,19 @@
     return 'plan-A';
   }
 
-  // 解析備註中的 [勻支:目標子計畫] 或 [勻支:目標子計畫|實際支用項目]
+  // 解析備註中的 [勻支:目標子計畫]、[勻支:目標子計畫|實際支用項目] 或 [勻支:目標子計畫|實際支用項目|目標活動小卡名稱]
   function parseTransferTag(remark) {
     const text = String(remark || '');
     const m = text.match(/[\[【]\s*勻支\s*[:：]\s*([^\]】]+?)\s*[\]】]/);
     if (!m) return null;
     const inner = m[1].trim();
-    const parts = inner.split('|').map(s => s.trim()).filter(Boolean);
-    if (!parts.length) return null;
+    const parts = inner.split('|').map(s => s.trim());
+    if (!parts[0]) return null;
     return {
       rawTag: m[0],
       targetSubproject: parts[0],
-      targetItem: parts[1] ? canonicalMatrixItemName(parts[1]) : ''
+      targetItem: parts[1] ? canonicalMatrixItemName(parts[1]) : '',
+      targetActivity: parts[2] ? parts[2].trim() : ''
     };
   }
 
@@ -1301,8 +1366,10 @@
     return prefixMatch || cleanTarget;
   }
 
-  function parseActivityFromRow(item) {
-    const remark = stripTransferTag((item['備註'] || '').trim());
+  function parseActivityFromRow(item, overrideRemark) {
+    const remark = overrideRemark !== undefined
+      ? String(overrideRemark || '').trim()
+      : stripTransferTag((item['備註'] || '').trim());
     const fallbackName = (item['活動名稱'] || '未命名活動').trim();
 
     if (!remark) {
@@ -2052,8 +2119,12 @@
             docsBannerHtml = '<div class="reimburse-docs-none" style="margin-bottom:0;">' + item.noReimburseNote + '</div>';
           }
 
+          const warnTagHtml = item.reimburseWarning
+            ? ' <span style="display:inline-block; background:#fef2f2; color:#dc2626; border:1px solid #fecaca; border-radius:5px; padding:1px 8px; font-size:0.78rem; font-weight:700; margin-left:6px; vertical-align:middle;">' + item.reimburseWarning + '</span>'
+            : '';
+
           return '<div class="sign-note-card" style="background:#f8fafc; border-color:#cbd5e1; border-left:4px solid #2563eb;">' +
-            '<div class="sign-note-card-title" style="color:#1e3a8a;"><span>' + item.label + '</span>' + linksHtml + '</div>' +
+            '<div class="sign-note-card-title" style="color:#1e3a8a;"><span>' + item.label + warnTagHtml + '</span>' + linksHtml + '</div>' +
             docsBannerHtml +
           '</div>';
         }).join('');
@@ -2406,7 +2477,9 @@
 
         [...ownExecutedItems, ...transferredInItems].forEach(it => {
           const isInbound = it._transfer && it._origSpKey !== g.key;
-          const act = parseActivityFromRow(it);
+          const hasCustomTargetAct = isInbound && Boolean(it._transfer.targetActivity);
+          const origAct = parseActivityFromRow(it);
+          const act = hasCustomTargetAct ? parseActivityFromRow(it, it._transfer.targetActivity) : origAct;
           if (!activityMap[act.key]) {
             activityMap[act.key] = {
               subproject: g.key,
@@ -2430,7 +2503,7 @@
           activityMap[act.key].usedSum += it._used;
           const effectiveItem = (it._transfer && it._transfer.targetItem) ? it._transfer.targetItem : (it['項目'] || '');
           if (isLectureItem(effectiveItem)) activityMap[act.key].hasLecture = true;
-          const remarkText = stripTransferTag((it['備註'] || '').trim());
+          const remarkText = hasCustomTargetAct ? it._transfer.targetActivity : stripTransferTag((it['備註'] || '').trim());
           if (remarkText) {
             activityMap[act.key].hasRemark = true;
             activityMap[act.key].candidateTexts.push(act.title, remarkText);
@@ -2446,10 +2519,15 @@
             ? '📥 由 ' + fromSpShort + ' 勻支' + (it._transfer.targetItem ? '（原列：' + it['項目'] + '）' : '')
             : '';
 
+          const origSourceNote = hasCustomTargetAct
+            ? '原簽呈：' + (origAct.date ? origAct.date + ' ' : '') + origAct.title
+            : '';
+          const finalDetailNote = [origSourceNote, act.detailNote].filter(Boolean).join(' ｜ ');
+
           activityMap[act.key].expenses.push({
             rawItem: effectiveItem,
             expenseName: displayExpense,
-            detailNote: act.detailNote,
+            detailNote: finalDetailNote,
             transferLabel: transferLabel,
             status: it['執行狀況'] || '',
             budget: it._total,
@@ -2730,6 +2808,19 @@
   ['nhiInput', 'searchInput', 'hideEmptyProject', 'showActivityBox'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', render);
     document.getElementById(id).addEventListener('change', render);
+  });
+
+  document.querySelectorAll('.syntax-copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const txt = this.dataset.copy || '';
+      const self = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          self.textContent = '已複製';
+          setTimeout(function() { self.textContent = '複製'; }, 1500);
+        });
+      }
+    });
   });
 
   window.addEventListener('DOMContentLoaded', syncFromGoogleSheets);
